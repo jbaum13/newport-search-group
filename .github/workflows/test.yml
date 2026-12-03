@@ -12,7 +12,11 @@ permissions:
 
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: the Playwright version below installs browsers
+    # for a fixed list of Ubuntu releases, and ubuntu-latest moved to 26.04,
+    # which 1.50.1 refuses ("does not support chromium on ubuntu26.04-x64").
+    # Raise this and the Playwright version together.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
