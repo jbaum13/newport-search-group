@@ -319,6 +319,32 @@ console.log("\nshared behaviour");
     ok("Escape closes the submenu", s.expanded === "false" && !s.shown, JSON.stringify(s));
     await k.close();
   }
+  // The header shrinks on scroll, which moves the page under it. It must settle
+  // wherever the page comes to rest, not flip between its two sizes.
+  {
+    const j = await browser.newPage({ viewport: { width: 1366, height: 800 } });
+    await j.goto(BASE + "/contact/", { waitUntil: "networkidle" });
+    for (const y of [45, 60, 90, 130]) {
+      const flips = await j.evaluate(async (y) => {
+        const hdr = document.querySelector(".site-header");
+        const frame = () => new Promise((r) => requestAnimationFrame(r));
+        document.documentElement.style.scrollBehavior = "auto";
+        scrollTo(0, 0);
+        for (let i = 0; i < 30; i++) await frame();
+        scrollTo(0, y);
+        let n = 0, last = hdr.classList.contains("scrolled");
+        const t0 = performance.now();
+        while (performance.now() - t0 < 1500) {
+          await frame();
+          const now = hdr.classList.contains("scrolled");
+          if (now !== last) { n++; last = now; }
+        }
+        return n;
+      }, y);
+      ok(`header settles with the page resting at ${y}px`, flips <= 1, `${flips} size change(s)`);
+    }
+    await j.close();
+  }
 
   // Footer: the floating launcher must not cover the last row at page end.
   for (const [width, height] of [[1366, 700], [390, 700]]) {
