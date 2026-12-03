@@ -18,7 +18,7 @@ const AGENT_VER = Object.fromEntries(
 );
 const { site, nav, footer, pages, ctaBlocks, seoKeywords } = require("./src/content");
 const { articles } = require("./src/articles");
-const { fetchJobs } = require("./src/jobs-feed");
+const { fetchJobs, boardUrl } = require("./src/jobs-feed");
 // Filled by the job feed before the site renders (see main at the bottom).
 let JOBS = { ok: false, jobs: [] };
 
@@ -196,7 +196,7 @@ function renderArticleBody(a) {
     ${renderers.cta(ctaBlocks.buildYourTeam)}`;
 }
 
-// ---- jobs (from the Manatal career page — src/jobs-feed.js) -----------------
+// ---- jobs (from the Spott job board — src/jobs-feed.js) ---------------------
 const jobRoute = (j) => `/jobs/${j.slug}`;
 const jobMeta = (j) => [j.location, j.employmentType].filter(Boolean).map(esc).join(" · ");
 // Job data -> page object (rendered via the `job` branch in renderPage)
@@ -208,8 +208,8 @@ const jobPages = () => JOBS.jobs.map((j) => ({
   jobTitle: j.title,
   jobId: j.id,
 }));
-// Apply opens Manatal's hosted form for this job (same tab), so the
-// application lands in the ATS as a candidate on the right job.
+// Apply opens this role's page on the Spott job board (same tab), which carries
+// the application form, so the application lands in Spott on the right job.
 const applyBtn = (j, cls = "btn--primary") => `<a class="btn ${cls}" href="${esc(j.applyUrl)}" rel="noopener">Apply now</a>`;
 
 function renderJobBody(j) {
@@ -218,7 +218,7 @@ function renderJobBody(j) {
   const jobsPage = pages.find((p) => p.route === "/jobs");
   const finn = jobsPage && jobsPage.sections.find((s) => s.type === "agentCta");
   return `<section class="breadcrumb-hero"><div class="container">
-      <span class="eyebrow">Jobs${j.region ? ` / ${esc(j.region)}` : ""}</span>
+      <span class="eyebrow">Jobs${j.area ? ` / ${esc(j.area)}` : ""}</span>
       <h1>${esc(j.title)}</h1>
       ${meta ? `<p class="article-meta">${meta}</p>` : ""}
       <div class="btn-row">${applyBtn(j)}<a class="btn btn--ghost" href="${hrefFor("/jobs")}">All open roles</a></div>
@@ -258,7 +258,11 @@ function jobPostingLd(j) {
     datePosted: j.datePosted || undefined, validThrough: j.validThrough || undefined,
     employmentType: j.employmentTypeRaw.length ? j.employmentTypeRaw : undefined,
     hiringOrganization: { "@type": "Organization", name: site.name, sameAs: `https://${site.domain}`, logo: `https://${site.domain}/assets/logo.png` },
-    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: j.city || undefined, addressRegion: j.region || undefined, addressCountry: j.country || undefined } },
+    // A place only when Spott has one; a remote role says so instead of inventing an address.
+    jobLocation: (j.city || j.region || j.country)
+      ? { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: j.city || undefined, addressRegion: j.region || undefined, addressCountry: j.country || undefined } }
+      : undefined,
+    jobLocationType: j.remote ? "TELECOMMUTE" : undefined,
     directApply: false,
     url: absUrl(jobRoute(j)),
   };
@@ -463,18 +467,18 @@ const renderers = {
   // Open roles from the job feed. The filter ships hidden and main.js reveals
   // it, so no-JS visitors still get the full list of links.
   jobsearch(s) {
-    const careers = site.careersPage;
+    const careers = boardUrl(site.spottSlug);
     const resume = btn({ label: "Submit Your Resume", route: "/contact?intent=candidate" }, "btn--ghost");
     let inner;
     if (!JOBS.ok) {
-      inner = `<div class="jobs-empty"><p>Browse every open role and apply online on our career page.</p>
+      inner = `<div class="jobs-empty"><p>Browse every open role and apply online on our job board.</p>
         <div class="btn-row">${btn({ label: "View open roles", route: careers }, "btn--primary")}${resume}</div></div>`;
     } else if (!JOBS.jobs.length) {
       inner = `<div class="jobs-empty"><p>No roles are posted right now. New searches open every week — send us your resume and we'll reach out when one fits.</p>
         <div class="btn-row">${resume}</div></div>`;
     } else {
-      const regions = [...new Set(JOBS.jobs.map((j) => j.region).filter(Boolean))].sort();
-      const list = JOBS.jobs.map((j) => `<a class="card job-card" href="${hrefFor(jobRoute(j))}" data-job-text="${esc([j.title, j.location, j.employmentType, j.summary].join(" ").toLowerCase())}" data-job-region="${esc(j.region)}">
+      const regions = [...new Set(JOBS.jobs.map((j) => j.area).filter(Boolean))].sort();
+      const list = JOBS.jobs.map((j) => `<a class="card job-card" href="${hrefFor(jobRoute(j))}" data-job-text="${esc([j.title, j.location, j.employmentType, j.summary].join(" ").toLowerCase())}" data-job-region="${esc(j.area)}">
           <h3>${esc(j.title)}</h3>
           ${jobMeta(j) ? `<p class="job-card__meta">${jobMeta(j)}</p>` : ""}
           ${j.summary ? `<p>${esc(j.summary)}${j.summary.length >= 220 ? "…" : ""}</p>` : ""}
@@ -808,7 +812,7 @@ function labelFor(t) {
 
 // ---- main ------------------------------------------------------------------
 (async () => {
-  JOBS = await fetchJobs(site.careersPage);
+  JOBS = await fetchJobs(site.spottSlug);
   // Deploys set this so a feed outage never publishes a /jobs with no roles —
   // the build fails and GitHub Pages keeps serving the last good deploy.
   if (process.env.JOBS_FEED_REQUIRED === "1" && !JOBS.ok) {

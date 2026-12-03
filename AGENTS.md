@@ -175,9 +175,9 @@ the legacy-URL redirect.
 
 ## Not done yet
 
-- **No live job data.** Finn points candidates at `/jobs`; he cannot describe
-  individual roles because the site has no job feed. Wire an ATS (Manatal) to
-  `/jobs` first, then give Finn the same data through the adapter.
+- **Finn cannot describe a role.** `/jobs` and the role pages are built from
+  the Spott job board (`src/jobs-feed.js`), but Finn's knowledge layer does not
+  see that data. Give him the same feed through the adapter.
 - **No market data.** Beacon orchestrates the agents today, but the market
   questions he fields are gated on a verified source — Newport OS, a market
   intelligence MCP, something. Until then he is honest and useful but cannot

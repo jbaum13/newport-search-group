@@ -25,9 +25,9 @@ BASE_PATH=/newport-search-group npm run build:site   # sub-path build (GitHub Pa
 ```
 
 ```bash
-npm test                 # build, then run the agent smoke test (skips if Playwright is absent)
+npm test                 # build, check the job feed, then run the agent smoke test (skips if Playwright is absent)
 FINN_ENDPOINT=https://… BEACON_ENDPOINT=https://… node build.js   # point the agents at real services
-JOBS_FEED=off node build.js                                          # skip the Manatal job fetch (offline)
+JOBS_FEED=off node build.js                                          # skip the Spott job fetch (offline)
 CONTACT_ENDPOINT=https://… node build.js                             # where the contact form posts
 ```
 
@@ -79,13 +79,17 @@ The `agentCta` section type drops a contextual block into any page (`agent:` pic
 
 `/agentic-platform/duke-and-scout` was renamed to `/agentic-platform/meet-the-agents` when Finn and Beacon joined. `build.js` emits a canonical-tagged meta-refresh stub at the old path — GitHub Pages has no server-side redirects, so don't delete it.
 
-## Jobs (Manatal feed)
+## Jobs (Spott feed)
 
-`/jobs` and one page per role (`/jobs/<title-slug>-<id8>`) are built from the Manatal-hosted career page (`site.careersPage`) by `src/jobs-feed.js`: it reads the listing's `/jobs/<uuid>` links and each job's JSON-LD `JobPosting` — no API key. Every Apply button opens Manatal's form (`…/jobs/<uuid>/apply`), so applicants land in Manatal as candidates on that job. Descriptions are recruiter HTML and pass through `sanitize()` (tag allowlist, no attributes) before rendering.
+`/jobs` and one page per role (`/jobs/<title-slug>-<id8>`) are built from Newport's Spott job board by `src/jobs-feed.js`. It reads Spott's public job-portal API, `GET https://api.gospott.com/<slug>/vacancy-portal/jobs` (slug = `site.spottSlug`), which needs no API key and returns every open posting with its description. Every Apply button opens that role's page on the Spott board (`https://app.spott.io/careers/<slug>/<postingId>`), which carries the application form, so applicants land in Spott on that job. Descriptions are recruiter HTML and pass through `sanitize()` (tag allowlist, no attributes) before rendering.
 
-- Publishing a job = toggling it to published in Manatal. `deploy.yml` rebuilds hourly (or run it by hand from Actions) to pick it up.
-- Locally a failed fetch falls back to a "View open roles" link. Deploys set `JOBS_FEED_REQUIRED=1`, so an outage fails the build and Pages keeps the last good site instead of publishing an empty `/jobs`.
-- The career page rate-limits (HTTP 429); `get()` retries with backoff. Don't remove the spacing between job fetches.
+- Publishing a job = switching **Spott Job Board** to **Open** on the job's Advertising tab in Spott (it needs a job description first). It is public at once. `deploy.yml` rebuilds hourly (or run it by hand from Actions) to pick it up on newportsg.com.
+- Closing a job in Spott does not close its advert; switch the advert to Closed on the same tab.
+- Locally a failed fetch falls back to a "View open roles" link to the Spott board. Deploys set `JOBS_FEED_REQUIRED=1`, so an outage fails the build and Pages keeps the last good site. A board with no open roles is not an outage: `/jobs` says none are posted.
+- The `<id8>` in a role's URL is the END of the posting id. Spott ids are time-ordered, so the first block is shared by postings made in the same minute.
+- Title, work mode (remote / hybrid / on-site), location, employment type and publish date are all the public feed carries. There is no closing date or salary; don't invent them. A remote role with no location in Spott gets no address in its search markup, so set a location on the job in Spott.
+- `test/jobs-feed.check.js` checks the mapping and paging against postings shaped like the API's, with no network. Run it after touching the feed.
+- No Spott API key belongs in this repo. A custom application form on newportsg.com would need one (submitting an application and uploading a resume are keyed), so it needs a relay service first.
 
 ## Known gaps (from REVIEW.md)
 
