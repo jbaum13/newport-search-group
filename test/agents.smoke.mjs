@@ -290,7 +290,34 @@ console.log("\nshared behaviour");
       return { bottom: Math.round(r.bottom), vh: innerHeight };
     });
     ok("open phone menu stays within the screen", menu.bottom <= menu.vh, `${menu.bottom}/${menu.vh}`);
+    const subShown = () => h.evaluate(() =>
+      [...document.querySelectorAll(".nav__menu")].filter((el) => getComputedStyle(el).display !== "none").length);
+    ok("phone submenus start closed", (await subShown()) === 0);
+    await h.click(".nav__trigger");
+    ok("a phone submenu opens from its button", (await subShown()) === 1);
     await h.close();
+  }
+  // Keyboard: submenus are reachable without a mouse, and the page has a skip link.
+  {
+    const k = await browser.newPage({ viewport: { width: 1366, height: 800 } });
+    await k.goto(BASE + "/", { waitUntil: "networkidle" });
+    ok("skip link comes first and has a target", await k.evaluate(() =>
+      document.querySelector("a, button").classList.contains("skip-link") && !!document.querySelector("main#main")));
+    const state = () => k.evaluate(() => {
+      const g = document.querySelector(".nav__group");
+      return {
+        expanded: g.querySelector(".nav__trigger").getAttribute("aria-expanded"),
+        shown: getComputedStyle(g.querySelector(".nav__menu")).display !== "none",
+      };
+    });
+    await k.focus(".nav__trigger");
+    await k.keyboard.press("Enter");
+    let s = await state();
+    ok("submenu opens from the keyboard", s.expanded === "true" && s.shown, JSON.stringify(s));
+    await k.keyboard.press("Escape");
+    s = await state();
+    ok("Escape closes the submenu", s.expanded === "false" && !s.shown, JSON.stringify(s));
+    await k.close();
   }
 
   // Footer: the floating launcher must not cover the last row at page end.
@@ -324,8 +351,16 @@ console.log("\nshared behaviour");
   const homeHtml = await readFile(path.join(DIST, "index.html"), "utf8");
   ok("non-article pages stay og:type website", /property="og:type" content="website"/.test(homeHtml) && !/"@type":"Article"/.test(homeHtml));
   const sitemap = await readFile(path.join(DIST, "sitemap.xml"), "utf8");
-  ok("sitemap dates articles", /what-is-an-ai-native-recruiting-platform<\/loc><lastmod>2026-07-06<\/lastmod>/.test(sitemap));
-  ok("sitemap does not invent dates for static pages", /<loc>https:\/\/newportsg\.com\/about<\/loc><\/url>/.test(sitemap));
+  ok("sitemap dates articles", /what-is-an-ai-native-recruiting-platform\/<\/loc><lastmod>2026-07-06<\/lastmod>/.test(sitemap));
+  ok("sitemap does not invent dates for static pages", /<loc>https:\/\/newportsg\.com\/about\/<\/loc><\/url>/.test(sitemap));
+
+  // Pages are served from /route/. A slash-less link, canonical or sitemap entry
+  // costs a redirect on every click and points crawlers at a redirecting URL.
+  const slashless =[...homeHtml.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1])
+    .filter((h) => !h.endsWith("/") && !/\.[a-z0-9]+$/i.test(h));
+  ok("internal links use the trailing-slash form", slashless.length === 0, slashless.slice(0, 3).join(" "));
+  ok("canonical uses the trailing-slash form", /<link rel="canonical" href="https:\/\/newportsg\.com\/resources\/[^"]+\/" \/>/.test(articleHtml));
+  ok("sitemap lists only trailing-slash URLs", !/<loc>[^<]*[^\/]<\/loc>/.test(sitemap));
 
   const r = await browser.newPage();
   await r.goto(BASE + "/agentic-platform/duke-and-scout/", { waitUntil: "networkidle" });

@@ -30,14 +30,61 @@
     onScroll();
   }
 
-  // Mobile nav toggle
+  // Navigation. Submenus open from their button (click, tap, Enter or Space),
+  // one at a time, and close on Escape, on a click elsewhere, or when focus
+  // leaves them. Hover still opens them for mouse users (styles.css). The same
+  // buttons work as accordions inside the phone menu.
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".nav__group"));
+  var setGroup = function (g, open) {
+    g.classList.toggle("is-open", open);
+    var t = g.querySelector(".nav__trigger");
+    if (t) t.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  var closeGroups = function (except) {
+    groups.forEach(function (g) { if (g !== except) setGroup(g, false); });
+  };
+  var setMenu = function (open) {
+    if (!header || !toggle) return;
+    header.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) closeGroups();
+  };
+  groups.forEach(function (g) {
+    var t = g.querySelector(".nav__trigger");
+    if (!t) return;
+    t.addEventListener("click", function () {
+      var open = !g.classList.contains("is-open");
+      closeGroups(g);
+      setGroup(g, open);
+    });
+    g.addEventListener("focusout", function (e) {
+      // Inside the phone menu the sections stay as the visitor left them.
+      if (header && header.classList.contains("open")) return;
+      if (!e.relatedTarget || !g.contains(e.relatedTarget)) setGroup(g, false);
+    });
+  });
   if (toggle && header) {
     toggle.addEventListener("click", function () {
-      header.classList.toggle("open");
+      setMenu(!header.classList.contains("open"));
     });
   }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".nav__group")) closeGroups();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var openGroup = groups.filter(function (g) { return g.classList.contains("is-open"); })[0];
+    if (openGroup) {
+      setGroup(openGroup, false);
+      var t = openGroup.querySelector(".nav__trigger");
+      if (t) t.focus();
+    } else if (header && header.classList.contains("open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
 
   // Prefill contact form based on ?intent=
   var params = new URLSearchParams(window.location.search);
