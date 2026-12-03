@@ -25,7 +25,16 @@
   // Shrink header on scroll (big logo at top, compact once scrolling)
   var hdr = document.querySelector(".site-header");
   if (hdr) {
-    var onScroll = function () { hdr.classList.toggle("scrolled", window.scrollY > 40); };
+    // Two thresholds, not one. The header is sticky and in the page flow, so
+    // shrinking it moves everything below it, and the browser shifts the scroll
+    // position to compensate. With a single threshold a page resting just past
+    // it flipped between the two sizes for ever. The gap between the thresholds
+    // must stay larger than the header's change in height (styles.css).
+    var onScroll = function () {
+      var y = window.scrollY, small = hdr.classList.contains("scrolled");
+      if (!small && y > 80) hdr.classList.add("scrolled");
+      else if (small && y < 20) hdr.classList.remove("scrolled");
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
