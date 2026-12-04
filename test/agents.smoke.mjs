@@ -209,6 +209,8 @@ console.log("\nBeacon — / (home)");
     ["can you build an offshore team", "offshore"],
     ["we need to hire recruiters", "recruiters"],
     ["thinking about an acquisition", "ma"],
+    ["can you send me your NDA", "nda"],
+    ["is our conversation confidential", "privacy"],
     ["tell me about cybersecurity", "industries"],
     ["what does a market map give me", "market"],
     ["how does newport work", "how"],

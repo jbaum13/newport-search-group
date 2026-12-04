@@ -668,6 +668,15 @@ function buildSite() {
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST, "assets", a)); // optional assets skipped until added
   }
   fs.copyFileSync(path.join(ROOT, "src/assets/fonts/inter-var.woff2"), path.join(DIST, "assets/fonts/inter-var.woff2"));
+  // The NDA on /nda. Unlike the optional images above it is required: a missing file would leave the page's
+  // Download button dead, so the build stops instead.
+  if (site.ndaFile) {
+    const nda = path.join(ROOT, "src/assets", site.ndaFile);
+    if (!fs.existsSync(nda)) throw new Error(`The NDA is missing: add the PDF at src/assets/${site.ndaFile} (the /nda page links to it).`);
+    const out = path.join(DIST, "assets", site.ndaFile);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.copyFileSync(nda, out);
+  }
   const allPages = [...pages, ...articlePages, ...jobPages()];
   for (const page of allPages) writeFile(outFileFor(page.route), renderPage(page));
   // Branded 404 (GitHub Pages serves /404.html for unknown routes)

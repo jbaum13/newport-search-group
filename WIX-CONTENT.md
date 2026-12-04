@@ -523,6 +523,7 @@ From recruiting team buildouts to executive search, staffing M&A support, and co
 - Executive search
 - Staffing M&A support
 - Corporate development support
+Buttons: [Download our buyer NDA] → `/nda`
 
 ### Section 9 — Call to action
 **Let's build your team.**  
@@ -820,9 +821,28 @@ Buttons: [Subscribe] → `/contact?intent=subscribe`
 *Eyebrow:* Contact  
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport Search Group delivers talent solutions built for the future.
+Buttons: [Download our buyer NDA] → `/nda`
 
 ### Section 2 — Contact form
 Form fields: Name, Company, Email, Phone, Hiring Need (dropdown), Message. Connect to Wix Forms → email + CRM.
+
+
+
+---
+
+## Page: Buyer Non-Disclosure Agreement
+**URL slug:** `/nda`  
+**SEO title:** Buyer Non-Disclosure Agreement | Newport Search Group LLC  
+**Meta description:** Download Newport Search Group's buyer non-disclosure agreement as a PDF, and see how to return a signed copy.
+
+### Section 1 — Page header
+*Eyebrow:* Newport Search Group LLC  
+**Buyer Non-Disclosure Agreement**  
+For buyers and investors looking at a business Newport is introducing. Sign it before we share confidential information.
+Buttons: [Download the NDA (PDF)] → `/assets/docs/newport-buyer-nda.pdf`
+
+### Section 2 — legal
+[object Object],[object Object],[object Object],[object Object],[object Object]
 
 
 

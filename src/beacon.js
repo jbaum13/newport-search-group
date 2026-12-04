@@ -89,7 +89,7 @@
     // "market", and both must beat the generic services answer.
     order: ["greeting", "identity", "salary", "availability", "ma", "signals_intel", "trends",
             "strategy", "offshore", "recruiters", "industries", "market",
-            "services", "how", "privacy", "company", "thanks"],
+            "services", "how", "nda", "privacy", "company", "thanks"],
 
     kb: [
       {
@@ -238,8 +238,18 @@
         actions: ["Build a workforce strategy", "Talk to Newport"],
       },
       {
+        id: "nda",
+        match: /\b(nda|non-?disclosure|confidentiality agreement)\b/i,
+        reply:
+          "<p>Newport’s buyer NDA is on the site as a PDF. It is for buyers and investors looking at a business we " +
+          "introduce. Download it, sign it, and email it back — a person will countersign.</p>" +
+          '<p>For any other agreement, or to use your own form, email <a href="mailto:' + EMAIL + '">' + EMAIL + "</a>.</p>",
+        cites: [{ label: "Download the buyer NDA", href: BASE + "/nda/" }],
+        actions: ["Talk to Newport"],
+      },
+      {
         id: "privacy",
-        match: /\b(privacy|our data|gdpr|confidential|nda|who sees|store)/i,
+        match: /\b(privacy|our data|gdpr|confidential|who sees|store)/i,
         reply:
           "<p>Nothing you type here goes into a CRM, and I have no access to candidate records or client data. " +
           "Our conversation stays in this browser tab.</p>" +
