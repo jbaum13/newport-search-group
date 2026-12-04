@@ -21,6 +21,10 @@ const site = {
   // every Apply button opens that role's page on the board, which has the form.
   spottSlug: "newport-search-group",
   email: "hello@newportsg.com", // display address shown on the contact page
+  // The NDA offered on /nda, under src/assets/. The build stops if the file is missing, so the page can
+  // never ship with a dead Download button.
+  ndaFile: "docs/newport-buyer-nda.pdf",
+  ndaUpdated: "Last updated: December 4, 2026", // shown above the steps; change it when the PDF is replaced
   emailTo: "jason@newportsg.com", // where the "Email" link actually routes
   schedulingUrl: "mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation",
   phone: "1-415-539-8167",
@@ -186,6 +190,7 @@ const footer = {
   legal: [
     { label: "Privacy Policy", route: "/privacy-policy" },
     { label: "SMS Terms & Conditions", route: "/sms-terms" },
+    { label: "NDA", route: "/nda" },
   ],
 };
 
@@ -697,6 +702,7 @@ const pages = [
         headline: "Growth, transactions, and operating support",
         body: "From recruiting team buildouts to executive search, staffing M&A support, and corporate development, Newport partners with owners, operators, and private equity to grow and transact with confidence.",
         bullets: ["Recruiting team buildouts", "Offshore recruiting programs", "Agentic recruiting transformation", "Executive search", "Staffing M&A support", "Corporate development support"],
+        cta: { label: "Download our buyer NDA", route: "/nda" },
       },
       { type: "ctaRef", ref: "buildYourTeam" },
     ],
@@ -983,8 +989,44 @@ const pages = [
         eyebrow: "Contact",
         headline: "Let's build your team.",
         sub: "Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport Search Group delivers talent solutions built for the future.",
+        secondary: { label: "Download our buyer NDA", route: "/nda" },
       },
       { type: "form" },
+    ],
+  },
+
+  // ===================== NDA =====================
+  // The PDF is site.ndaFile in src/assets/. Its address never changes: to revise the NDA, replace the file and
+  // update `updated` below. Only the blank template belongs here; this site is public, so a signed or
+  // deal-specific agreement must never be added.
+  {
+    route: "/nda",
+    title: "Buyer Non-Disclosure Agreement | Newport Search Group LLC",
+    description:
+      "Download Newport Search Group's buyer non-disclosure agreement as a PDF, and see how to return a signed copy.",
+    sections: [
+      {
+        type: "breadcrumbHero",
+        eyebrow: "Newport Search Group LLC",
+        headline: "Buyer Non-Disclosure Agreement",
+        sub: "For buyers and investors looking at a business Newport is introducing. Sign it before we share confidential information.",
+        primary: { label: "Download the NDA (PDF)", route: "/assets/" + site.ndaFile },
+      },
+      {
+        type: "legal",
+        updated: site.ndaUpdated,
+        body: [
+          { h2: "How to use it" },
+          { ul: [
+            "Download the PDF and review it.",
+            "Fill in the date, your company name and address, then sign.",
+            "Email the signed copy to " + site.email + ". We will countersign and send it back.",
+          ] },
+          { h2: "Not a buyer, or need a change?" },
+          { p: "This agreement is for buyers. If you are an owner thinking about a sale, a client or a candidate, or you would like to propose a change or use your company's agreement, email us and a person will handle it." },
+          { contact: { name: site.legalName, email: site.email } },
+        ],
+      },
     ],
   },
 
