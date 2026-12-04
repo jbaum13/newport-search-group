@@ -20,7 +20,7 @@
   var CFG = window.NEWPORT_AGENT_CONFIG || {};
   var BASE = CFG.basePath || "";
   var EMAIL = CFG.email || "hello@newportsg.com";
-  var CONTACT = BASE + "/contact";
+  var CONTACT = BASE + "/contact/";
   var TALENT = CONTACT + "?intent=talent";
 
   window.NewportAgent.mount({
@@ -100,7 +100,7 @@
           "where the people sit today, and how each pocket of the market behaves.</p>" +
           "<p>I don’t carry a live dataset in this chat, so I won’t quote you figures. What I can tell you is what a " +
           "market map establishes for a specific role — and Scout and our team can run one.</p>",
-        cites: [{ label: "The agentic platform", href: BASE + "/agentic-platform" }],
+        cites: [{ label: "The agentic platform", href: BASE + "/agentic-platform/" }],
         actions: ["Build a workforce strategy", "Talk to Newport"],
       },
       {
@@ -132,7 +132,7 @@
           "how complete a market view you can expect.</p>" +
           "<p>Our written perspective is in Resources. For dated, sourced numbers on your market specifically, that’s a " +
           "conversation with our team rather than a claim from me.</p>",
-        cites: [{ label: "Resources", href: BASE + "/resources" }],
+        cites: [{ label: "Resources", href: BASE + "/resources/" }],
         actions: ["Talent market insights", "Talk to Newport"],
       },
       {
@@ -155,7 +155,7 @@
           "<li><strong>Contract staffing</strong> — scale up and down while keeping operational control</li>" +
           "<li><strong>RPO</strong> — an embedded recruiting team backed by agentic technology</li>" +
           "<li><strong>Executive search</strong> — retained, for the leaders who set the next chapter</li></ul>",
-        cites: [{ label: "Staffing solutions", href: BASE + "/staffing-solutions" }],
+        cites: [{ label: "Staffing solutions", href: BASE + "/staffing-solutions/" }],
         actions: ["Talk to Newport", "Talent market insights"],
       },
       {
@@ -164,7 +164,7 @@
         reply:
           "<p>Newport builds offshore recruiting teams for staffing firms and internal talent functions — sourcing and " +
           "recruiting capacity that runs alongside your onshore team rather than replacing it.</p>",
-        cites: [{ label: "Staffing industry solutions", href: BASE + "/staffing-industry" }],
+        cites: [{ label: "Staffing industry solutions", href: BASE + "/staffing-industry/" }],
         actions: ["Talk to Newport"],
       },
       {
@@ -173,7 +173,7 @@
         reply:
           "<p>We recruit recruiters. Staffing firms, search firms, RPO providers and MSPs come to Newport to build their " +
           "own recruiting, sales and leadership teams — and to modernize how they operate with agentic technology.</p>",
-        cites: [{ label: "Staffing industry solutions", href: BASE + "/staffing-industry" }],
+        cites: [{ label: "Staffing industry solutions", href: BASE + "/staffing-industry/" }],
         actions: ["Build a workforce strategy", "Talk to Newport"],
       },
       {
@@ -182,7 +182,7 @@
         reply:
           "<p>Newport supports corporate development and staffing M&amp;A — the talent and market side of it, not the " +
           "financial advice. I won’t put a number on any firm.</p>",
-        cites: [{ label: "M&A support", href: BASE + "/staffing-industry#ma" }],
+        cites: [{ label: "M&A support", href: BASE + "/staffing-industry/#ma" }],
         actions: ["Talk to Newport"],
       },
       {
@@ -193,7 +193,7 @@
           "Aerospace &amp; Defense, Manufacturing, Technology, and Staffing &amp; Recruiting.</p>" +
           "<p>Specialization is what makes a market map worth anything — it’s the difference between a list of names " +
           "and knowing which ones will move.</p>",
-        cites: [{ label: "Industries", href: BASE + "/industries" }],
+        cites: [{ label: "Industries", href: BASE + "/industries/" }],
         actions: ["Talent market insights", "Talk to Newport"],
       },
       {
@@ -202,7 +202,7 @@
         reply:
           "<p>Four hiring models — direct hire, contract staffing, RPO, and retained executive search — and most " +
           "engagements use more than one.</p>",
-        cites: [{ label: "Staffing solutions", href: BASE + "/staffing-solutions" }],
+        cites: [{ label: "Staffing solutions", href: BASE + "/staffing-solutions/" }],
         actions: ["Build a workforce strategy", "Talk to Newport"],
       },
       {
@@ -213,7 +213,7 @@
           "markets and surfaces signal, Duke, who builds the relationships that actually close, and Finn, who looks " +
           "after candidates — so each part of a search lands with the right one.</p>" +
           "<p>The recruiters qualify, advise, advocate and negotiate. That division of labor is the whole model.</p>",
-        cites: [{ label: "Meet the agents", href: BASE + "/agentic-platform/meet-the-agents" }],
+        cites: [{ label: "Meet the agents", href: BASE + "/agentic-platform/meet-the-agents/" }],
         actions: ["Talent market insights", "Talk to Newport"],
       },
       {
@@ -224,7 +224,7 @@
           "Newport search, and hand off to our recruiters the moment a human is the right answer.</p>" +
           "<p>My discipline is being useful about what Newport can actually establish and honest about the edge of it. " +
           "Everything, working as one.</p>",
-        cites: [{ label: "Meet the agents", href: BASE + "/agentic-platform/meet-the-agents" }],
+        cites: [{ label: "Meet the agents", href: BASE + "/agentic-platform/meet-the-agents/" }],
         actions: ["Talent market insights", "Hiring trends"],
       },
       {
@@ -234,7 +234,7 @@
           "<p>Newport Search Group is an agentic staffing company — autonomous AI agents paired with experienced " +
           "recruiters, across direct hire, contract, RPO and executive search.</p>" +
           "<p><em>Human Connection. Agentic Execution.</em></p>",
-        cites: [{ label: "About Newport", href: BASE + "/about" }],
+        cites: [{ label: "About Newport", href: BASE + "/about/" }],
         actions: ["Build a workforce strategy", "Talk to Newport"],
       },
       {

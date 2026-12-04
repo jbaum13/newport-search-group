@@ -76,14 +76,24 @@ function brand(href = "/", variant = "white") {
 // ---- routing helpers -------------------------------------------------------
 // "/" -> dist/index.html ; "/a/b" -> dist/a/b/index.html
 const outFileFor = (route) => route === "/" ? path.join(DIST, "index.html") : path.join(DIST, route.replace(/^\//, ""), "index.html");
-const hrefFor = (route) => BASE + route; // pretty URLs; BASE prefixes sub-path hosts
+// GitHub Pages serves /a/b from /a/b/index.html and answers the slash-less URL
+// with a 301, so every link, canonical and sitemap entry uses the trailing-slash
+// form. Query strings and #anchors are kept; file routes (/404.html) are left alone.
+const withSlash = (route = "") => {
+  const [, p, rest] = /^([^?#]*)(.*)$/.exec(route);
+  return (p === "" || p.endsWith("/") || /\.[a-z0-9]+$/i.test(p) ? p : p + "/") + rest;
+};
+const hrefFor = (route) => BASE + withSlash(route); // pretty URLs; BASE prefixes sub-path hosts
+const absUrl = (route) => `https://${site.domain}${withSlash(route)}`; // canonical, sitemap, feeds, structured data
 
 // ---- shared chrome ---------------------------------------------------------
 function renderHeader(active) {
-  const item = (n) => {
+  const item = (n, i) => {
     if (n.children) {
+      // A real button, so the submenu opens from the keyboard and on touch as
+      // well as on hover. main.js toggles .is-open and aria-expanded.
       const sub = n.children.map((c) => `<a href="${hrefFor(c.route)}">${esc(c.label)}</a>`).join("");
-      return `<div class="nav__group"><span>${esc(n.label)} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span><div class="nav__menu">${sub}</div></div>`;
+      return `<div class="nav__group"><button type="button" class="nav__trigger" aria-expanded="false" aria-controls="nav-menu-${i}">${esc(n.label)} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav__menu" id="nav-menu-${i}">${sub}</div></div>`;
     }
     if (n.cta) return `<a class="btn btn--primary" href="${hrefFor(n.route)}">${esc(n.label)}</a>`;
     const cls = n.route === active ? ' class="is-active"' : "";
@@ -92,8 +102,8 @@ function renderHeader(active) {
   return `<header class="site-header">
   <div class="container">
     ${brand("/")}
-    <button class="nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <nav class="nav">${nav.map(item).join("")}</nav>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav class="nav" id="site-nav" aria-label="Main">${nav.map(item).join("")}</nav>
   </div>
 </header>`;
 }
@@ -151,8 +161,8 @@ const articlePages = sortedArticles.map((a) => ({
 // Open Graph tags, so the shared card is populated automatically. Copy-link is
 // wired in src/main.js (delegated click on [data-copy-link]).
 function shareRow(a) {
-  const url = `https://${site.domain}${articleRoute(a)}`;
-  const li = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  const url = absUrl(articleRoute(a));
+  const li =`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
   return `<div class="share">
       <span class="share__label">Share this article</span>
       <div class="share__btns">
@@ -227,8 +237,8 @@ function renderJobBody(j) {
 // schema.org Article for a Resources article — tells search engines and answer
 // engines this is a dated, attributed piece rather than a generic page.
 function articleLd(a) {
-  const url = `https://${site.domain}${articleRoute(a)}`;
-  const org = { "@type": "Organization", name: site.name, url: `https://${site.domain}` };
+  const url = absUrl(articleRoute(a));
+  const org ={ "@type": "Organization", name: site.name, url: `https://${site.domain}` };
   return JSON.stringify({
     "@context": "https://schema.org", "@type": "Article",
     headline: a.title, description: a.excerpt, articleSection: a.category || undefined,
@@ -250,7 +260,7 @@ function jobPostingLd(j) {
     hiringOrganization: { "@type": "Organization", name: site.name, sameAs: `https://${site.domain}`, logo: `https://${site.domain}/assets/logo.png` },
     jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: j.city || undefined, addressRegion: j.region || undefined, addressCountry: j.country || undefined } },
     directApply: false,
-    url: `https://${site.domain}${jobRoute(j)}`,
+    url: absUrl(jobRoute(j)),
   };
   // "</script>" inside a description must not close the tag early.
   return JSON.stringify(ld).replace(/</g, "\\u003c");
@@ -344,8 +354,24 @@ const renderers = {
       <div class="split__panel">${bullets || `<p class="muted">${esc(s.body || "")}</p>`}</div>
     </div></div></section>`;
   },
+  // `compact: true` renders the roster as one short row (portrait, role, name,
+  // tagline) for pages where the agents are a teaser, not the subject. The full
+  // cards, with mission, ability and signature, stay on the platform pages.
   characters(s) {
     const cards = s.characters.map((c) => {
+      if (s.compact) {
+        const media = hasAsset(c.img)
+          ? `<img class="char__img" src="${BASE}/assets/${c.img}" alt="${esc(c.imgAlt || `${c.name}, ${c.role}`)}" loading="lazy" />`
+          : "";
+        return `<article class="char" data-accent="${esc(c.accent || "blue")}">
+        <div class="char__media">${media}</div>
+        <div class="char__body">
+          <div class="char__role">${esc(c.role)}</div>
+          <h3 class="char__name">${esc(c.name)}</h3>
+          ${c.tagline ? `<p class="char__tag">${esc(c.tagline)}</p>` : ""}
+        </div>
+      </article>`;
+      }
       const media = hasAsset(c.img)
         ? `<img class="char__img" src="${BASE}/assets/${c.img}" alt="${esc(c.imgAlt || `${c.name}, ${c.role}`)}" loading="lazy" />`
         : `<div class="char__ph"><span>${esc(c.name)}</span><small>add <code>src/assets/${esc(c.img)}</code></small></div>`;
@@ -368,7 +394,7 @@ const renderers = {
     const cls = `section ${s.dark === false ? "" : "section--dark"} ${s.center ? "section--center" : ""}`.trim();
     return `<section class="${cls}" ${s.id ? `id="${s.id}"` : ""}><div class="container">
       ${head(s)}
-      <div class="chars">${cards}</div>
+      <div class="chars${s.compact ? " chars--compact" : ""}">${cards}</div>
       ${s.unity ? `<p class="chars__unity">${esc(s.unity)}</p>` : ""}
       ${(s.cta || s.secondary) ? `<div class="btn-row" style="justify-content:center;margin-top:1.6rem">${btn(s.cta, "btn--primary")}${btn(s.secondary, "btn--ghost")}</div>` : ""}
     </div></section>`;
@@ -575,6 +601,7 @@ function renderPage(page) {
     ? renderJobBody(page.job)
     : page.sections.map((s) => (renderers[s.type] || (() => ""))(s)).join("\n");
   const kw = page.route === "/" ? seoKeywords.join(", ") : "";
+  const canonical = absUrl(page.route === "/404.html" ? "/" : page.route);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -582,12 +609,12 @@ function renderPage(page) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}" />
-${kw ? `<meta name="keywords" content="${esc(kw)}" />\n` : ""}<link rel="canonical" href="https://${site.domain}${page.route === "/404.html" ? "/" : page.route}" />
+${kw ? `<meta name="keywords" content="${esc(kw)}" />\n` : ""}<link rel="canonical" href="${canonical}" />
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)} — Resources" href="https://${site.domain}/feed.xml" />
 <meta property="og:title" content="${esc(page.title)}" />
 <meta property="og:description" content="${esc(page.description)}" />
 <meta property="og:type" content="${page.article ? "article" : "website"}" />
-${page.article ? `<meta property="article:published_time" content="${esc(page.article.date)}" />\n` : ""}<meta property="og:url" content="https://${site.domain}${page.route === "/404.html" ? "/" : page.route}" />
+${page.article ? `<meta property="article:published_time" content="${esc(page.article.date)}" />\n` : ""}<meta property="og:url" content="${canonical}" />
 <meta property="og:image" content="https://${site.domain}/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -604,8 +631,9 @@ ${page.article ? `<meta property="article:published_time" content="${esc(page.ar
   })}</script>
 ${page.article ? `<script type="application/ld+json">${articleLd(page.article)}</script>\n` : ""}${page.job ? `<script type="application/ld+json">${jobPostingLd(page.job)}</script>\n` : ""}</head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 ${renderHeader(page.route)}
-<main${agentContextAttrs(page)}>
+<main id="main"${agentContextAttrs(page)}>
 ${body}
 </main>
 ${renderFooter()}
@@ -669,13 +697,13 @@ function buildSite() {
 <head>
 <meta charset="utf-8" />
 <title>${esc(r.label)} | ${esc(site.name)}</title>
-<link rel="canonical" href="https://${site.domain}${r.to}" />
+<link rel="canonical" href="${absUrl(r.to)}" />
 <meta name="robots" content="noindex, follow" />
-<meta http-equiv="refresh" content="0; url=${BASE}${r.to}" />
+<meta http-equiv="refresh" content="0; url=${hrefFor(r.to)}" />
 </head>
 <body>
-<p>This page moved to <a href="${BASE}${r.to}">${esc(r.label)}</a>.</p>
-<script>location.replace(${JSON.stringify(BASE + r.to)});</script>
+<p>This page moved to <a href="${hrefFor(r.to)}">${esc(r.label)}</a>.</p>
+<script>location.replace(${JSON.stringify(hrefFor(r.to))});</script>
 </body>
 </html>`);
   }
@@ -686,14 +714,14 @@ function buildSite() {
   // crawlers to ignore the field.
   const isoDay = (d) => (/^\d{4}-\d{2}-\d{2}/.test(d || "") ? d.slice(0, 10) : "");
   const lastmod = (p) => isoDay(p.article ? p.article.updated || p.article.date : p.job ? p.job.datePosted : "");
-  const urls = allPages.map((p) => `  <url><loc>https://${site.domain}${p.route}</loc>${lastmod(p) ? `<lastmod>${lastmod(p)}</lastmod>` : ""}</url>`).join("\n");
+  const urls = allPages.map((p) => `  <url><loc>${absUrl(p.route)}</loc>${lastmod(p) ? `<lastmod>${lastmod(p)}</lastmod>` : ""}</url>`).join("\n");
   writeFile(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   writeFile(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https://${site.domain}/sitemap.xml\n`);
   // RSS feed of articles — powers auto-posting (Buffer / n8n RSS trigger) and readers.
   const feedItems = sortedArticles.map((a) => `    <item>
       <title>${esc(a.title)}</title>
-      <link>https://${site.domain}${articleRoute(a)}</link>
-      <guid isPermaLink="true">https://${site.domain}${articleRoute(a)}</guid>
+      <link>${absUrl(articleRoute(a))}</link>
+      <guid isPermaLink="true">${absUrl(articleRoute(a))}</guid>
       <pubDate>${new Date(a.date + "T09:00:00Z").toUTCString()}</pubDate>
       <category>${esc(a.category)}</category>
       <description>${esc(a.excerpt)}</description>
@@ -702,7 +730,7 @@ function buildSite() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${esc(site.name)} — Resources</title>
-    <link>https://${site.domain}/resources</link>
+    <link>${absUrl("/resources")}</link>
     <atom:link href="https://${site.domain}/feed.xml" rel="self" type="application/rss+xml" />
     <description>Insights from the front lines of AI-native recruiting.</description>
     <language>en-us</language>

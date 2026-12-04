@@ -25,19 +25,75 @@
   // Shrink header on scroll (big logo at top, compact once scrolling)
   var hdr = document.querySelector(".site-header");
   if (hdr) {
-    var onScroll = function () { hdr.classList.toggle("scrolled", window.scrollY > 40); };
+    // Two thresholds, not one. The header is sticky and in the page flow, so
+    // shrinking it moves everything below it, and the browser shifts the scroll
+    // position to compensate. With a single threshold a page resting just past
+    // it flipped between the two sizes for ever. The gap between the thresholds
+    // must stay larger than the header's change in height (styles.css).
+    var onScroll = function () {
+      var y = window.scrollY, small = hdr.classList.contains("scrolled");
+      if (!small && y > 80) hdr.classList.add("scrolled");
+      else if (small && y < 20) hdr.classList.remove("scrolled");
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
 
-  // Mobile nav toggle
+  // Navigation. Submenus open from their button (click, tap, Enter or Space),
+  // one at a time, and close on Escape, on a click elsewhere, or when focus
+  // leaves them. Hover still opens them for mouse users (styles.css). The same
+  // buttons work as accordions inside the phone menu.
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".nav__group"));
+  var setGroup = function (g, open) {
+    g.classList.toggle("is-open", open);
+    var t = g.querySelector(".nav__trigger");
+    if (t) t.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  var closeGroups = function (except) {
+    groups.forEach(function (g) { if (g !== except) setGroup(g, false); });
+  };
+  var setMenu = function (open) {
+    if (!header || !toggle) return;
+    header.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) closeGroups();
+  };
+  groups.forEach(function (g) {
+    var t = g.querySelector(".nav__trigger");
+    if (!t) return;
+    t.addEventListener("click", function () {
+      var open = !g.classList.contains("is-open");
+      closeGroups(g);
+      setGroup(g, open);
+    });
+    g.addEventListener("focusout", function (e) {
+      // Inside the phone menu the sections stay as the visitor left them.
+      if (header && header.classList.contains("open")) return;
+      if (!e.relatedTarget || !g.contains(e.relatedTarget)) setGroup(g, false);
+    });
+  });
   if (toggle && header) {
     toggle.addEventListener("click", function () {
-      header.classList.toggle("open");
+      setMenu(!header.classList.contains("open"));
     });
   }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".nav__group")) closeGroups();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var openGroup = groups.filter(function (g) { return g.classList.contains("is-open"); })[0];
+    if (openGroup) {
+      setGroup(openGroup, false);
+      var t = openGroup.querySelector(".nav__trigger");
+      if (t) t.focus();
+    } else if (header && header.classList.contains("open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
 
   // Prefill contact form based on ?intent=
   var params = new URLSearchParams(window.location.search);

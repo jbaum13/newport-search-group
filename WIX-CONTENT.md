@@ -24,7 +24,6 @@ _Paste-ready copy for the Wix Editor. One section per heading. Generated from `s
 
 ## Primary navigation (Wix menu)
 
-- **Home** → `/`
 - **Platform** → `/agentic-platform`
   - Overview → `/agentic-platform`
   - Meet the Agents → `/agentic-platform/meet-the-agents`
@@ -64,7 +63,7 @@ _Paste-ready copy for the Wix Editor. One section per heading. Generated from `s
 **The future of hiring is AI-native**  
 Newport Search Group is an AI-native recruiting platform: a coordinated system of specialized AI agents runs every search around the clock, while experienced recruiters own the judgment, the relationships, and the close.
 - **24/7** — Continuous sourcing
-- **3x** — Faster pipeline build
+- **4 agents** — Coordinated on every search
 - **100%** — Human-led closing
 Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
 

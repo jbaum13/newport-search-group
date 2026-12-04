@@ -89,8 +89,8 @@ const agents = [
 // ---------------------------------------------------------------------------
 // Navigation (header). `children` renders a dropdown.
 // ---------------------------------------------------------------------------
+// No "Home" item: the logo is the home link, on every page.
 const nav = [
-  { label: "Home", route: "/" },
   {
     label: "Platform",
     route: "/agentic-platform",
@@ -208,7 +208,7 @@ const pages = [
         secondary: { label: "Request Talent", route: "/contact?intent=talent" },
         stats: [
           { value: "24/7", label: "Continuous sourcing" },
-          { value: "3x", label: "Faster pipeline build" },
+          { value: "4 agents", label: "Coordinated on every search" },
           { value: "100%", label: "Human-led closing" },
         ],
       },
@@ -222,6 +222,7 @@ const pages = [
       {
         type: "characters",
         center: true,
+        compact: true, // one short row here; the full cards live on /agentic-platform/meet-the-agents
         eyebrow: "Meet the Agents",
         headline: "Say hello to the Newport agents",
         body: "Behind every Newport search is a team, and each of them has one job. Duke builds the human relationships. Scout navigates the market. Finn looks after candidates. Beacon orchestrates the three of them, so every search runs as one system.",

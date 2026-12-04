@@ -12,8 +12,8 @@
   var CFG = window.NEWPORT_AGENT_CONFIG || {};
   var BASE = CFG.basePath || "";
   var EMAIL = CFG.email || "hello@newportsg.com";
-  var CONTACT = BASE + "/contact";
-  var JOBS = BASE + "/jobs";
+  var CONTACT = BASE + "/contact/";
+  var JOBS = BASE + "/jobs/";
 
   window.NewportAgent.mount({
     id: "finn",
@@ -111,7 +111,7 @@
           "<p>Newport Search Group is an agentic staffing company. Autonomous AI agents handle sourcing, market mapping, " +
           "and outreach at scale; experienced recruiters handle judgment, advocacy, and negotiation.</p>" +
           "<p>The shorthand is <em>Human Connection. Agentic Execution.</em></p>",
-        cites: [{ label: "About Newport", href: BASE + "/about" }, { label: "The agentic platform", href: BASE + "/agentic-platform" }],
+        cites: [{ label: "About Newport", href: BASE + "/about/" }, { label: "The agentic platform", href: BASE + "/agentic-platform/" }],
         actions: ["What industries do you recruit in?", "Find jobs for me"],
       },
       {
@@ -121,7 +121,7 @@
           "<p>I’m Finn — Newport’s candidate experience agent, and yes, an AI. I work alongside Duke, who builds " +
           "relationships, Scout, who navigates the market, and Beacon, the AI orchestrator who coordinates all of us for employers.</p>" +
           "<p>I help you find your way around; a human recruiter handles anything that affects your candidacy.</p>",
-        cites: [{ label: "Meet the agents", href: BASE + "/agentic-platform/meet-the-agents" }],
+        cites: [{ label: "Meet the agents", href: BASE + "/agentic-platform/meet-the-agents/" }],
         actions: ["Find jobs for me", "Talk to a recruiter"],
       },
       {
@@ -132,7 +132,7 @@
           "<ul><li>Cybersecurity &amp; Identity — IAM, PAM, CIAM, cloud and application security, GRC</li>" +
           "<li>Advanced Energy</li><li>Aerospace &amp; Defense</li><li>Manufacturing</li>" +
           "<li>Technology</li><li>Staffing &amp; Recruiting — including recruiters for staffing firms</li></ul>",
-        cites: [{ label: "Industries", href: BASE + "/industries" }],
+        cites: [{ label: "Industries", href: BASE + "/industries/" }],
         actions: ["Find jobs for me"],
       },
       {
@@ -142,7 +142,7 @@
           "<p>Four hiring models: direct hire, contract staffing, RPO, and retained executive search.</p>" +
           "<p>If you’re a candidate, the model mostly affects whether a role is permanent or contract — the recruiter " +
           "you talk to will tell you which a given role is.</p>",
-        cites: [{ label: "Staffing solutions", href: BASE + "/staffing-solutions" }],
+        cites: [{ label: "Staffing solutions", href: BASE + "/staffing-solutions/" }],
         actions: ["Find jobs for me", "Talk to a recruiter"],
       },
       {
