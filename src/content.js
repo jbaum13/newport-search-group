@@ -16,9 +16,10 @@ const site = {
   category: "AI-Native Recruiting Platform",
   tagline: "Human Connection. Agentic Execution.",
   domain: "newportsg.com",
-  // Manatal-hosted career page. build.js reads open roles from it at build
-  // time (src/jobs-feed.js); every Apply button opens its application form.
-  careersPage: "https://nsg.careers-page.com",
+  // Newport's public slug in Spott (Settings → Workspace → General → URL). build.js
+  // reads open roles from Spott's job board at build time (src/jobs-feed.js);
+  // every Apply button opens that role's page on the board, which has the form.
+  spottSlug: "newport-search-group",
   email: "hello@newportsg.com", // display address shown on the contact page
   emailTo: "jason@newportsg.com", // where the "Email" link actually routes
   schedulingUrl: "mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation",
