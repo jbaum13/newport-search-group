@@ -43,6 +43,7 @@ CONTACT_ENDPOINT=https://… node build.js                             # where t
 - renders `src/articles.js` entries under `/resources/<slug>`, sorted by date;
 - renders the right agent's launcher into every page and injects `window.NEWPORT_AGENT_CONFIG` (see **Agents** below);
 - carries inline SVG line-icons keyed by a card's `icon:` field (unknown keys render nothing), and degrades image sections to placeholders when the asset file is missing from `src/assets/`;
+- points each page's `og:image` at its own share image in `src/assets/share/` (home keeps `og-image.png`; a job page borrows `/jobs`'; anything else falls back to home). See **Share images** below;
 - writes `/llms.txt`, a plain-text map of the site for AI assistants, from the same page titles, descriptions and article excerpts. It adds no facts of its own; change a page's `description` and it follows;
 - adds structured data per page: `Organization` everywhere, `WebSite` on home, a `BreadcrumbList` built from the route on every other page, `Service` on each hiring-model, industry and staffing-industry page (`isServicePage()`), plus the existing `Article` and `JobPosting`;
 - with `--wix`, additionally writes `WIX-CONTENT.md` (theme, fonts, menu, per-page SEO, and every section's copy for pasting into the Wix Editor).
@@ -73,6 +74,14 @@ The `agentCta` section type drops a contextual block into any page (`agent:` pic
 - Agent portraits in `src/assets/`: `duke.jpg`, `scout.jpg`, `finn.webp`, `beacon.jpg`. They are the studio portraits from the Newport Brand Book (`~/Newport/Brand/brand-book/project/assets/Agents`, the same files the Harbor uses), copied byte for byte. Show each whole on its own light ground; never cut one out, recolour it or redraw it, and replace one only from the Brand Book. Each agent's `ground` in `src/content.js` is the colour at the portrait's edge, so the card meets the picture without a seam. `finn-avatar.png` / `beacon-avatar.png` are 128px head crops of those portraits for the launchers, panels and CTAs, cut with the Harbor's head boxes (`AgentAvatar.tsx`). `duke-avatar.png` / `scout-avatar.png` are the same crops for the `steps` section.
 - Logo assets in `src/assets/`: `logo.svg` (color, light backgrounds) and `logo-white.svg` (dark header/footer) are what the pages show; they come from the vector master approved Nov 14 2026 — replace them from the master, never edit them by hand. `logo.png`, `logo-white.png` (+`@2x`) stay published for structured data, email signatures and old links. `favicon.png` is the wave.
 - `_archive-velo-execsearch/` (if present) is an unrelated archived Velo/Wix build — reference only.
+
+## Share images
+
+Every page has a 1200 x 630 share image written with its own eyebrow and headline, per the Brand Book's ShareImage template (navy for home, paper for section and article pages, headline on two lines at most). They are committed PNGs, drawn by a developer tool, so the site build stays dependency-free.
+
+- After changing a page's eyebrow or headline, or an article's title or category, redraw them: `PLAYWRIGHT=/path/to/playwright-core/index.mjs node scripts/share-images.mjs` (add `SHARP=/path/to/sharp` for smaller files), and commit the pictures with `src/assets/share/manifest.json`.
+- The smoke test fails while the manifest and the content disagree, so a stale picture cannot ship.
+- `src/share-images.js` decides which picture each page carries. Never edit a picture by hand.
 
 ## Repo settings
 

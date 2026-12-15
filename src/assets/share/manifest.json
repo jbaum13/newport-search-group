@@ -1,0 +1,150 @@
+{
+  "template": 1,
+  "images": {
+    "og-image.png": {
+      "label": "The AI-Native Recruiting Platform",
+      "headline": "Reach the talent others miss.",
+      "ground": "deep"
+    },
+    "share/about.png": {
+      "label": "About",
+      "headline": "Built by recruiters. Powered by agents.",
+      "ground": "day"
+    },
+    "share/agentic-platform.png": {
+      "label": "The AI-Native Platform",
+      "headline": "The platform behind every search",
+      "ground": "day"
+    },
+    "share/agentic-platform-meet-the-agents.png": {
+      "label": "Meet the Agents",
+      "headline": "Duke, Scout, Finn & Beacon",
+      "ground": "day"
+    },
+    "share/staffing-solutions.png": {
+      "label": "Staffing Solutions",
+      "headline": "Flexible hiring models, one AI-native platform",
+      "ground": "day"
+    },
+    "share/staffing-solutions-direct-hire.png": {
+      "label": "Staffing Solutions / Direct Hire",
+      "headline": "Permanent placement, built for high-growth teams",
+      "ground": "day"
+    },
+    "share/staffing-solutions-contract-staffing.png": {
+      "label": "Staffing Solutions / Contract Staffing",
+      "headline": "Scale your workforce without losing control",
+      "ground": "day"
+    },
+    "share/staffing-solutions-rpo.png": {
+      "label": "Staffing Solutions / RPO",
+      "headline": "Your recruiting function, embedded and amplified",
+      "ground": "day"
+    },
+    "share/staffing-solutions-executive-search.png": {
+      "label": "Staffing Solutions / Executive Search",
+      "headline": "Find the leaders who define what's next",
+      "ground": "day"
+    },
+    "share/staffing-industry.png": {
+      "label": "Staffing Industry Solutions",
+      "headline": "We Recruit Recruiters",
+      "ground": "day"
+    },
+    "share/industries.png": {
+      "label": "Industries",
+      "headline": "Specialization where talent is scarce",
+      "ground": "day"
+    },
+    "share/industries-cybersecurity.png": {
+      "label": "Industries / Cybersecurity & Identity",
+      "headline": "Cybersecurity & Identity recruiting",
+      "ground": "day"
+    },
+    "share/industries-energy.png": {
+      "label": "Industries / Advanced Energy",
+      "headline": "Advanced Energy recruiting",
+      "ground": "day"
+    },
+    "share/industries-aerospace-defense.png": {
+      "label": "Industries / Aerospace & Defense",
+      "headline": "Aerospace & Defense recruiting",
+      "ground": "day"
+    },
+    "share/industries-manufacturing.png": {
+      "label": "Industries / Manufacturing",
+      "headline": "Manufacturing recruiting",
+      "ground": "day"
+    },
+    "share/industries-technology.png": {
+      "label": "Industries / Technology",
+      "headline": "Technology recruiting",
+      "ground": "day"
+    },
+    "share/industries-staffing.png": {
+      "label": "Industries / Staffing & Recruiting",
+      "headline": "Staffing & Recruiting industry talent",
+      "ground": "day"
+    },
+    "share/jobs.png": {
+      "label": "Jobs",
+      "headline": "Find your next role",
+      "ground": "day"
+    },
+    "share/resources.png": {
+      "label": "Resources",
+      "headline": "Insights from the front lines of AI-native recruiting",
+      "ground": "day"
+    },
+    "share/contact.png": {
+      "label": "Contact",
+      "headline": "Let's build your team.",
+      "ground": "day"
+    },
+    "share/nda.png": {
+      "label": "Newport Search Group LLC",
+      "headline": "Buyer Non-Disclosure Agreement",
+      "ground": "day"
+    },
+    "share/privacy-policy.png": {
+      "label": "Newport Search Group LLC",
+      "headline": "Privacy Policy",
+      "ground": "day"
+    },
+    "share/sms-terms.png": {
+      "label": "Newport Search Group LLC",
+      "headline": "SMS/MMS Terms & Conditions",
+      "ground": "day"
+    },
+    "share/resources-what-is-an-ai-native-recruiting-platform.png": {
+      "label": "AI-Native Recruiting",
+      "headline": "What Is an AI-Native Recruiting Platform?",
+      "ground": "day"
+    },
+    "share/resources-ai-recruiting-firm-vs-traditional-agency.png": {
+      "label": "AI in Recruiting",
+      "headline": "AI Recruiting Firm vs. Traditional Agency: What Actually Changes",
+      "ground": "day"
+    },
+    "share/resources-hiring-cybersecurity-talent-tight-market.png": {
+      "label": "Hiring Trends",
+      "headline": "How to Hire Cybersecurity Talent in a Market That Never Loosens",
+      "ground": "day"
+    },
+    "share/resources-how-staffing-firms-recruit-recruiters.png": {
+      "label": "Staffing Industry",
+      "headline": "We Recruit Recruiters: How Top Staffing Firms Build Their Own Teams",
+      "ground": "day"
+    },
+    "share/resources-talent-intelligence-market-mapping-advantage.png": {
+      "label": "Talent Intelligence",
+      "headline": "Talent Intelligence: Turning Market Maps into Hiring Advantage",
+      "ground": "day"
+    },
+    "share/resources-executive-search-in-the-agentic-era.png": {
+      "label": "Executive Hiring",
+      "headline": "Executive Search in the Agentic Era: Coverage Meets Discretion",
+      "ground": "day"
+    }
+  }
+}
