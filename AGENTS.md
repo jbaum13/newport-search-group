@@ -134,18 +134,21 @@ id in `sessionStorage`, wrapped in try/catch so private mode degrades quietly.
 
 ## Artwork
 
-Each agent ships two assets, both cut out of the supplied master render:
+The four agents are the studio portraits from the Newport Brand Book
+(`assets/Agents`), the same files the Harbor uses. They are copied in byte for
+byte and never cut out, recoloured or redrawn here.
 
-- `src/assets/finn.png`, `src/assets/beacon.png` — character card portraits for
-  the agents page. **Transparent PNGs**, so they composite onto the card's
-  gradient with the CSS drop-shadow instead of sitting on a baked-in background.
-  The signature lockups from the master renders are cropped out; the card already
-  prints name and role as text. `duke.png` and `scout.png` were cut out of the
-  original JPGs for the same reason — the old `.jpg` files are still on disk but
-  nothing references them.
-- `src/assets/finn-avatar.png`, `beacon-avatar.png` — 128px head crops for the
-  launcher, panel header and CTAs. They sit on a pale disc, because both
-  characters are navy and vanish against the navy header otherwise.
+- `src/assets/duke.jpg`, `scout.jpg`, `finn.webp`, `beacon.jpg` — the card
+  portraits. Each is shown whole on its own light ground. `ground` on the agent
+  in `src/content.js` is the colour at the picture's edge; the card paints it
+  behind the portrait and feathers the picture's outer edge so no line shows.
+- `src/assets/finn-avatar.png`, `beacon-avatar.png` — 128px head crops of those
+  portraits for the launcher, panel header and CTAs, cut with the same head
+  boxes as the Harbor's `AgentAvatar.tsx`.
+
+To update an agent, replace the portrait from the Brand Book, re-cut the avatar
+and re-sample `ground`. The smoke test fails if a portrait is missing, cropped
+or replaced by a file with another name.
 
 ## Testing
 
