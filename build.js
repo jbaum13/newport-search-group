@@ -421,6 +421,29 @@ const renderers = {
       ${head(s)}<div class="grid grid--3">${cards}</div>
     </div></section>`;
   },
+  // How a search runs: one card per stage, each naming the agent's work and the
+  // recruiter's decision. An ordered list, so the sequence survives without CSS.
+  steps(s) {
+    const person = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+    const items = s.steps.map((st, i) => {
+      const name = st.agent.charAt(0).toUpperCase() + st.agent.slice(1);
+      return `<li class="step">
+        <div class="step__head"><span class="step__n" aria-hidden="true">${i + 1}</span><h3 class="step__title">${esc(st.title)}</h3></div>
+        <div class="step__row" data-who="agent">
+          <span class="step__avatar"><img src="${BASE}/assets/${st.agent}-avatar.png" alt="" width="128" height="128" loading="lazy" /></span>
+          <div><span class="step__role">Agent</span><span class="step__who">${esc(name)}</span><p>${esc(st.agentDoes)}</p></div>
+        </div>
+        <div class="step__row" data-who="recruiter">
+          <span class="step__avatar step__avatar--human">${person}</span>
+          <div><span class="step__role">Decides</span><span class="step__who">Your recruiter</span><p>${esc(st.recruiter)}</p></div>
+        </div>
+      </li>`;
+    }).join("");
+    return `<section class="section ${s.tint ? "section--tint" : ""}" ${s.id ? `id="${s.id}"` : ""}><div class="container">
+      ${head(s)}<ol class="steps">${items}</ol>
+      ${s.note ? `<p class="steps__note">${esc(s.note)}</p>` : ""}
+    </div></section>`;
+  },
   logos(s) {
     const items = s.items.map((i) => `<span>${esc(i)}</span>`).join("");
     return `<section class="section ${s.dark ? "section--dark" : "section--tint"}" style="padding-block: clamp(36px,5vw,60px)"><div class="container">
@@ -664,7 +687,7 @@ function buildSite() {
   for (const f of Object.values(AGENT_JS)) fs.copyFileSync(path.join(ROOT, "src", f), path.join(DIST, f));
   fs.mkdirSync(path.join(DIST, "assets", "fonts"), { recursive: true });
   // The PNG logos stay published: structured data, email signatures and old links point at them.
-  for (const a of ["newport-primary-v1.png", "logo.svg", "logo-white.svg", "logo.png", "logo-white.png", "logo-white@2x.png", "email-signature-logo.png", "favicon.png", "og-image.png", "duke.jpg", "scout.jpg", "finn.webp", "finn-avatar.png", "beacon.jpg", "beacon-avatar.png"]) {
+  for (const a of ["newport-primary-v1.png", "logo.svg", "logo-white.svg", "logo.png", "logo-white.png", "logo-white@2x.png", "email-signature-logo.png", "favicon.png", "og-image.png", "duke.jpg", "scout.jpg", "finn.webp", "finn-avatar.png", "beacon.jpg", "beacon-avatar.png", "duke-avatar.png", "scout-avatar.png"]) {
     const src = path.join(ROOT, "src/assets", a);
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST, "assets", a)); // optional assets skipped until added
   }
@@ -805,6 +828,8 @@ function buildWix() {
       if (s.items) s.items.forEach((it) => L.push(`- ${it}`));
       if (s.cards) s.cards.forEach((c) => L.push(`- **${c.title}** — ${c.body}${c.route ? ` (links to \`${c.route}\`)` : ""}`));
       if (s.stats) s.stats.forEach((x) => L.push(`- **${x.value}** — ${x.label}`));
+      if (s.steps) s.steps.forEach((st, n) => L.push(`${n + 1}. **${st.title}** — Agent (${st.agent.charAt(0).toUpperCase() + st.agent.slice(1)}): ${st.agentDoes} Your recruiter: ${st.recruiter}`));
+      if (s.note) L.push(s.note);
       const btns = [s.primary, s.secondary, s.cta].filter(Boolean);
       if (btns.length) L.push(`Buttons: ${btns.map((b) => `[${b.label}] → \`${b.route}\``).join(" · ")}`);
       if (t === "form") L.push(`Form fields: Name, Company, Email, Phone, Hiring Need (dropdown), Message. Connect to Wix Forms → email + CRM.`);
@@ -817,7 +842,7 @@ function buildWix() {
 function labelFor(t) {
   return ({ hero: "Hero", breadcrumbHero: "Page header", intro: "Intro / statement",
     cards: "Card grid", list: "Tag/pill list", split: "Split feature", stats: "Stats band",
-    cta: "Call to action", form: "Contact form", jobsearch: "Job search" })[t] || t;
+    cta: "Call to action", form: "Contact form", jobsearch: "Job search", steps: "Numbered steps" })[t] || t;
 }
 
 // ---- main ------------------------------------------------------------------
