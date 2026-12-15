@@ -421,6 +421,31 @@ console.log("\nshared behaviour");
   await r.close();
 }
 
+// --------------------------------------------------------------- home page --
+// The hero says what a client gets, and each audience has its own door under it.
+console.log("\nhome page");
+{
+  const h = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  await h.goto(BASE + "/", { waitUntil: "networkidle" });
+  ok("hero headline leads with the outcome", (await h.textContent(".hero h1")).trim() === "Reach the talent others miss.");
+  const doors = await h.$$eval("#start a.card", (as) => as.map((a) => ({ title: a.querySelector("h3").textContent, href: a.getAttribute("href"), cta: a.querySelector(".arrow").textContent })));
+  ok("three doors: employers, staffing firms, candidates", doors.map((d) => d.title).join("|") === "For employers|For staffing firms|For candidates", JSON.stringify(doors));
+  ok("each door names where it leads", doors.length === 3 && doors.every((d) => !/learn more/i.test(d.cta)), JSON.stringify(doors.map((d) => d.cta)));
+  const first = await h.evaluate(() => { const hero = document.querySelector(".hero"), start = document.querySelector("#start"); return hero.nextElementSibling === start; });
+  ok("the doors sit straight under the hero", first);
+  for (const d of doors) {
+    const res = await h.request.get(new URL(d.href, BASE + "/").href);
+    ok(`door "${d.title}" opens a real page`, res.status() === 200, `${d.href} -> ${res.status()}`);
+  }
+  await h.screenshot({ path: path.join(SHOTS, "home-top.png") });
+  await h.close();
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await p.goto(BASE + "/", { waitUntil: "networkidle" });
+  ok("no sideways scroll on a phone", await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await p.screenshot({ path: path.join(SHOTS, "home-top-phone.png"), fullPage: false });
+  await p.close();
+}
+
 // ----------------------------------------------------------- contact form --
 // The form must never swallow an enquiry: it either reaches the endpoint or
 // hands the visitor a prefilled email. These checks never touch a real
