@@ -773,8 +773,8 @@ Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Reques
 ### Section 1 — Page header
 *Eyebrow:* Jobs  
 **Find your next role**  
-Search open roles and apply online in a few minutes. Don't see the right fit? Send us your resume and we'll reach out when one opens.
-Buttons: [Submit Your Resume] → `/contact?intent=candidate`
+Search open roles and apply online in a few minutes. Don't see the right fit? Tell us what you're looking for and we'll reach out when one opens.
+Buttons: [Tell us what you're looking for] → `/contact?intent=candidate`
 
 ### Section 2 — Job search
 *Eyebrow:* Search  
@@ -798,8 +798,8 @@ Buttons: [undefined] → `undefined`
 ### Section 5 — Split feature
 *Eyebrow:* Stay in the loop  
 **Get matched to new roles**  
-Tell us what you're looking for and we'll reach out when matching roles open. Upload your resume once and our recruiters — backed by agentic talent intelligence — will reach out when there's a genuine fit.
-Buttons: [Submit Your Resume] → `/contact?intent=candidate`
+Tell us once what you're looking for. Our recruiters, backed by agentic talent intelligence, reach out when there's a genuine fit. To send a resume for a role that is open now, apply on that role's page.
+Buttons: [Tell us what you're looking for] → `/contact?intent=candidate`
 
 
 

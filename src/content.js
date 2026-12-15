@@ -943,8 +943,8 @@ const pages = [
         type: "breadcrumbHero",
         eyebrow: "Jobs",
         headline: "Find your next role",
-        sub: "Search open roles and apply online in a few minutes. Don't see the right fit? Send us your resume and we'll reach out when one opens.",
-        primary: { label: "Submit Your Resume", route: "/contact?intent=candidate" },
+        sub: "Search open roles and apply online in a few minutes. Don't see the right fit? Tell us what you're looking for and we'll reach out when one opens.",
+        primary: { label: "Tell us what you're looking for", route: "/contact?intent=candidate" },
       },
       {
         type: "jobsearch",
@@ -980,8 +980,8 @@ const pages = [
         type: "split",
         eyebrow: "Stay in the loop",
         headline: "Get matched to new roles",
-        body: "Tell us what you're looking for and we'll reach out when matching roles open. Upload your resume once and our recruiters — backed by agentic talent intelligence — will reach out when there's a genuine fit.",
-        cta: { label: "Submit Your Resume", route: "/contact?intent=candidate" },
+        body: "Tell us once what you're looking for. Our recruiters, backed by agentic talent intelligence, reach out when there's a genuine fit. To send a resume for a role that is open now, apply on that role's page.",
+        cta: { label: "Tell us what you're looking for", route: "/contact?intent=candidate" },
       },
     ],
   },
@@ -1238,7 +1238,19 @@ const contactIntents = {
     messageLabel: "The seats you need to fill",
     button: "Request recruiters",
   },
-  candidate: { need: "Submit Resume / Candidate" },
+  // The form sends a message; it cannot take a file. A resume travels with an
+  // application on a role's own page (the Spott board), or by email afterwards.
+  candidate: {
+    need: "Candidate: looking for a role",
+    headline: "Tell us what you're looking for.",
+    sub: "Send your details once. A recruiter reviews them against our open searches and writes back when there is a genuine fit.",
+    companyLabel: "Current employer (optional)",
+    messageLabel: "The role you want, and where",
+    messagePlaceholder: "Role, location, and a link to your LinkedIn profile if you have one",
+    note: "This form cannot take attachments. To send a resume for a role that is open now, use Apply now on that role's page. Otherwise a recruiter will ask for it by email.",
+    hide: ["hiringNeed"],
+    button: "Send my details",
+  },
   subscribe: {
     need: "Newsletter Subscription",
     headline: "Get the briefing.",
