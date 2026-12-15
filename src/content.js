@@ -214,14 +214,26 @@ const pages = [
       {
         type: "hero",
         eyebrow: "The AI-Native Recruiting Platform",
-        headline: "The future of hiring is AI-native",
-        sub: "Newport Search Group is an AI-native recruiting platform: a coordinated system of specialized AI agents runs every search around the clock, while experienced recruiters own the judgment, the relationships, and the close.",
+        headline: "Reach the talent others miss.",
+        sub: "Newport's AI agents search the whole market around the clock. Experienced recruiters own the judgment, the relationships, and the close. You meet people you could not reach alone, brought to you by a recruiter you can trust.",
         primary: { label: "Schedule a Consultation", route: site.schedulingUrl },
         secondary: { label: "Request Talent", route: "/contact?intent=talent" },
         stats: [
           { value: "24/7", label: "Continuous sourcing" },
           { value: "4 agents", label: "Coordinated on every search" },
           { value: "100%", label: "Human-led closing" },
+        ],
+      },
+      {
+        // Three doors: each audience gets its own way in, straight under the hero.
+        type: "cards",
+        id: "start",
+        eyebrow: "Start Here",
+        headline: "Three ways to work with Newport",
+        cards: [
+          { icon: "direct-hire", title: "For employers", body: "One critical hire, a project team, or a leadership search. Direct hire, contract staffing, RPO, and executive search.", route: "/staffing-solutions", cta: "Find your hiring model" },
+          { icon: "staffing", title: "For staffing firms", body: "We recruit recruiters. Recruiting, sales, and leadership talent for staffing and search firms, plus offshore teams and agentic transformation.", route: "/staffing-industry", cta: "Build your firm's team" },
+          { icon: "jobs", title: "For candidates", body: "See the roles we are filling now. Ask Finn about any of them, and reach a recruiter when you want a person.", route: "/jobs", cta: "See open roles" },
         ],
       },
       {

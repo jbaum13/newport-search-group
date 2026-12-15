@@ -60,26 +60,33 @@ _Paste-ready copy for the Wix Editor. One section per heading. Generated from `s
 
 ### Section 1 — Hero
 *Eyebrow:* The AI-Native Recruiting Platform  
-**The future of hiring is AI-native**  
-Newport Search Group is an AI-native recruiting platform: a coordinated system of specialized AI agents runs every search around the clock, while experienced recruiters own the judgment, the relationships, and the close.
+**Reach the talent others miss.**  
+Newport's AI agents search the whole market around the clock. Experienced recruiters own the judgment, the relationships, and the close. You meet people you could not reach alone, brought to you by a recruiter you can trust.
 - **24/7** — Continuous sourcing
 - **4 agents** — Coordinated on every search
 - **100%** — Human-led closing
 Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
 
-### Section 2 — Intro / statement
+### Section 2 — Card grid
+*Eyebrow:* Start Here  
+**Three ways to work with Newport**  
+- **For employers** — One critical hire, a project team, or a leadership search. Direct hire, contract staffing, RPO, and executive search. (links to `/staffing-solutions`)
+- **For staffing firms** — We recruit recruiters. Recruiting, sales, and leadership talent for staffing and search firms, plus offshore teams and agentic transformation. (links to `/staffing-industry`)
+- **For candidates** — See the roles we are filling now. Ask Finn about any of them, and reach a recruiter when you want a person. (links to `/jobs`)
+
+### Section 3 — Intro / statement
 *Eyebrow:* What AI-Native Means  
 **Recruiters set the strategy. The platform does the work that never sleeps.**  
 Traditional recruiting is capped by human bandwidth — one recruiter can only source, screen, and follow up with so many people in a day. An AI-native platform removes that ceiling. Newport's agents run sourcing, market mapping, candidate engagement, and intelligence workflows continuously, then hand qualified, contextualized candidates to our recruiters. You get the speed and coverage of automation with the judgment and trust of an experienced human team.
 Buttons: [Explore the platform] → `/agentic-platform`
 
-### Section 3 — characters
+### Section 4 — characters
 *Eyebrow:* Meet the Agents  
 **Say hello to the Newport agents**  
 Behind every Newport search is a team, and each of them has one job. Duke builds the human relationships. Scout navigates the market. Finn looks after candidates. Beacon orchestrates the three of them, so every search runs as one system.
 Buttons: [Meet the Agents] → `/agentic-platform/meet-the-agents`
 
-### Section 4 — logos
+### Section 5 — logos
 - Cybersecurity & Identity
 - Advanced Energy
 - Aerospace & Defense
@@ -87,7 +94,7 @@ Buttons: [Meet the Agents] → `/agentic-platform/meet-the-agents`
 - Technology
 - Staffing & Recruiting
 
-### Section 5 — Card grid
+### Section 6 — Card grid
 *Eyebrow:* Staffing Solutions  
 **Hiring models built for how you actually scale**  
 - **Direct Hire** — Permanent placement across technical, operational, commercial, and executive functions. (links to `/staffing-solutions/direct-hire`)
@@ -95,7 +102,7 @@ Buttons: [Meet the Agents] → `/agentic-platform/meet-the-agents`
 - **RPO** — Embedded recruiting teams powered by an AI-native platform and senior recruiting leadership. (links to `/staffing-solutions/rpo`)
 - **Executive Search** — Retained search for the leaders who define the next chapter of your company. (links to `/staffing-solutions/executive-search`)
 
-### Section 6 — Split feature
+### Section 7 — Split feature
 *Eyebrow:* Staffing Industry Solutions  
 **We Recruit Recruiters**  
 Staffing firms, search firms, RPO providers, MSPs, and workforce solutions companies come to us to build their own recruiting, sales, and leadership teams — and to modernize how they operate with an AI-native platform.
@@ -105,7 +112,7 @@ Staffing firms, search firms, RPO providers, MSPs, and workforce solutions compa
 - Corporate development & staffing M&A support
 Buttons: [Explore Staffing Industry Solutions] → `/staffing-industry`
 
-### Section 7 — Card grid
+### Section 8 — Card grid
 *Eyebrow:* Industries Served  
 **Deep specialization where talent is scarce**  
 - **Cybersecurity & Identity** — IAM, PAM, CIAM, cloud and application security, GRC. (links to `/industries/cybersecurity`)
@@ -115,7 +122,7 @@ Buttons: [Explore Staffing Industry Solutions] → `/staffing-industry`
 - **Technology** — Engineering, product, sales, and leadership for growth and enterprise. (links to `/industries/technology`)
 - **Staffing & Recruiting** — Talent for the firms that build other companies' teams. (links to `/industries/staffing`)
 
-### Section 8 — Stats band
+### Section 9 — Stats band
 *Eyebrow:* Why Newport  
 **The advantages of automation, none of the cold-machine feeling**  
 - [object Object]
@@ -123,11 +130,11 @@ Buttons: [Explore Staffing Industry Solutions] → `/staffing-industry`
 - [object Object]
 - [object Object]
 
-### Section 9 — agentCta
+### Section 10 — agentCta
 Newport's AI orchestrator coordinates Duke, Scout, and Finn — ask how a search comes together, which hiring model fits, and where a market map would help.
 Buttons: [undefined] → `undefined`
 
-### Section 10 — Call to action
+### Section 11 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
 Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
