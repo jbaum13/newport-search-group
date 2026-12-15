@@ -37,8 +37,10 @@ const site = {
 // Duke and Scout work the search; Finn (candidate-facing) and Beacon (the AI
 // orchestrator, employer-facing) are
 // the agents wired into the website itself (see src/agent-core.js, AGENTS.md).
-// Character cutouts live in src/assets/ — all transparent PNGs, so each one
-// composites onto the card gradient instead of sitting on a baked-in box.
+// The portraits in src/assets/ are the studio portraits from the Newport Brand
+// Book (assets/Agents), byte for byte. Each is shown whole on its own light
+// ground: never cut one out, recolour it or redraw it. `ground` is the colour
+// at the portrait's edge, so the card behind it meets the picture without a seam.
 // ---------------------------------------------------------------------------
 const agents = [
   {
@@ -46,7 +48,8 @@ const agents = [
     role: "Chief Talent Retriever",
     side: "Human Relationships",
     accent: "gold",
-    img: "duke.png", // transparent cutout
+    img: "duke.jpg",
+    ground: "#edebee",
     imgAlt: "Duke, the Newport Search Group golden retriever agent",
     tagline: "Builds trust. Creates connections.",
     mission: "Retrieve the talent others cannot reach.",
@@ -58,7 +61,8 @@ const agents = [
     role: "The Newport Navigator",
     side: "Agentic Execution",
     accent: "blue",
-    img: "scout.png", // transparent cutout
+    img: "scout.jpg",
+    ground: "#ecebec",
     imgAlt: "Scout, the Newport Search Group navigator seal agent",
     tagline: "Finds signal. Delivers results.",
     mission: "Navigate complex talent markets to find the people others miss.",
@@ -70,7 +74,8 @@ const agents = [
     role: "Candidate Experience Agent",
     side: "Candidate Experience",
     accent: "blue",
-    img: "finn.png", // transparent cutout — composites on the card's gradient
+    img: "finn.webp",
+    ground: "#e7e9ee",
     imgAlt: "Finn, the Newport Search Group dolphin agent",
     tagline: "Guides candidates. Knows when to hand off.",
     mission: "Make every candidate feel guided, never processed.",
@@ -82,7 +87,8 @@ const agents = [
     role: "AI Orchestrator",
     side: "Agentic Orchestration",
     accent: "gold",
-    img: "beacon.png", // transparent cutout
+    img: "beacon.jpg",
+    ground: "#f7f2f2",
     imgAlt: "Beacon, the Newport Search Group lighthouse agent",
     tagline: "Coordinates the agents. Keeps every search in sync.",
     mission: "Coordinate Duke, Scout, and Finn so every search runs as one system.",

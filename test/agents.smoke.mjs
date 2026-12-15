@@ -30,7 +30,7 @@ try {
 }
 
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
-  ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain" };
+  ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain" };
 
 // Stand-in for the contact endpoint: /__contact accepts, anything else fails.
 const posts = [];
@@ -249,6 +249,31 @@ console.log("\nshared behaviour");
   ok("four agents render", (await a.locator(".char").count()) === 4);
   const chars = await a.textContent(".chars");
   ok("all four are named", ["Duke", "Scout", "Finn", "Beacon"].every((n) => chars.includes(n)));
+  // The portraits are the Brand Book studio portraits, each shown whole: drawn, uncropped, inside its card.
+  const portraits = await a.evaluate(async () => {
+    const out = [];
+    for (const img of document.querySelectorAll(".char__img")) {
+      img.loading = "eager";
+      img.scrollIntoView();
+      if (!img.complete) await new Promise((r) => { img.onload = img.onerror = r; });
+      const box = img.getBoundingClientRect(), media = img.parentElement.getBoundingClientRect();
+      out.push({
+        file: img.getAttribute("src").split("/").pop(),
+        drawn: img.naturalWidth > 0,
+        whole: Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) < 0.01,
+        inside: box.left >= media.left - 0.5 && box.right <= media.right + 0.5 && box.top >= media.top - 0.5 && box.bottom <= media.bottom + 0.5,
+        ground: getComputedStyle(img.parentElement).backgroundColor,
+      });
+    }
+    return out;
+  });
+  ok("portraits are the Brand Book files", portraits.map((p) => p.file).join() === "duke.jpg,scout.jpg,finn.webp,beacon.jpg", JSON.stringify(portraits.map((p) => p.file)));
+  ok("every portrait is drawn", portraits.every((p) => p.drawn), JSON.stringify(portraits));
+  ok("every portrait is shown whole, uncropped", portraits.every((p) => p.whole && p.inside), JSON.stringify(portraits));
+  ok("every portrait sits on its own light ground", portraits.every((p) => /^rgb\((2[2-5]\d), (2[2-5]\d), (2[2-5]\d)\)$/.test(p.ground)), JSON.stringify(portraits.map((p) => p.ground)));
+  const launcherAvatar = await a.evaluate(() => { const i = document.querySelector(".agent-launcher__avatar img"); return i && { src: i.getAttribute("src").split("/").pop(), drawn: i.complete && i.naturalWidth === 128 }; });
+  ok("launcher avatar is drawn", !!launcherAvatar && launcherAvatar.drawn, JSON.stringify(launcherAvatar));
+  await a.evaluate(() => window.scrollTo(0, 0));
   await a.screenshot({ path: path.join(SHOTS, "agents-page.png"), fullPage: true });
   await a.close();
 

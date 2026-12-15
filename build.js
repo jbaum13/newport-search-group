@@ -368,7 +368,7 @@ const renderers = {
           ? `<img class="char__img" src="${BASE}/assets/${c.img}" alt="${esc(c.imgAlt || `${c.name}, ${c.role}`)}" loading="lazy" />`
           : "";
         return `<article class="char" data-accent="${esc(c.accent || "blue")}">
-        <div class="char__media">${media}</div>
+        <div class="char__media"${c.ground ? ` style="--ground:${esc(c.ground)}"` : ""}>${media}</div>
         <div class="char__body">
           <div class="char__role">${esc(c.role)}</div>
           <h3 class="char__name">${esc(c.name)}</h3>
@@ -384,7 +384,7 @@ const renderers = {
         c.ability && ["Special ability", c.ability],
       ].filter(Boolean).map(([k, v]) => `<div class="char__fact"><span class="char__k">${esc(k)}</span><span>${esc(v)}</span></div>`).join("");
       return `<article class="char" data-accent="${esc(c.accent || "blue")}">
-        <div class="char__media">${media}</div>
+        <div class="char__media"${c.ground ? ` style="--ground:${esc(c.ground)}"` : ""}>${media}</div>
         <div class="char__body">
           <div class="char__role">${esc(c.role)}</div>
           <h3 class="char__name">${esc(c.name)}</h3>
@@ -663,7 +663,7 @@ function buildSite() {
   for (const f of Object.values(AGENT_JS)) fs.copyFileSync(path.join(ROOT, "src", f), path.join(DIST, f));
   fs.mkdirSync(path.join(DIST, "assets", "fonts"), { recursive: true });
   // The PNG logos stay published: structured data, email signatures and old links point at them.
-  for (const a of ["newport-primary-v1.png", "logo.svg", "logo-white.svg", "logo.png", "logo-white.png", "logo-white@2x.png", "email-signature-logo.png", "favicon.png", "og-image.png", "duke.png", "scout.png", "finn.png", "finn-avatar.png", "beacon.png", "beacon-avatar.png"]) {
+  for (const a of ["newport-primary-v1.png", "logo.svg", "logo-white.svg", "logo.png", "logo-white.png", "logo-white@2x.png", "email-signature-logo.png", "favicon.png", "og-image.png", "duke.jpg", "scout.jpg", "finn.webp", "finn-avatar.png", "beacon.jpg", "beacon-avatar.png"]) {
     const src = path.join(ROOT, "src/assets", a);
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST, "assets", a)); // optional assets skipped until added
   }
