@@ -145,6 +145,8 @@ byte and never cut out, recoloured or redrawn here.
 - `src/assets/finn-avatar.png`, `beacon-avatar.png` — 128px head crops of those
   portraits for the launcher, panel header and CTAs, cut with the same head
   boxes as the Harbor's `AgentAvatar.tsx`.
+- `src/assets/duke-avatar.png`, `scout-avatar.png` — the same head crops for
+  Duke and Scout, used by the "How a search runs" section on the platform page.
 
 To update an agent, replace the portrait from the Brand Book, re-cut the avatar
 and re-sample `ground`. The smoke test fails if a portrait is missing, cropped

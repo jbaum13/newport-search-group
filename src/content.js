@@ -411,6 +411,23 @@ const pages = [
         cta: { label: "Meet the Agents", route: "/agentic-platform/meet-the-agents" },
       },
       {
+        // The platform shown, not described: what each agent does at each stage,
+        // and the decision a recruiter makes there. No timings: none are published.
+        type: "steps",
+        id: "how-a-search-runs",
+        tint: true,
+        eyebrow: "How a Search Runs",
+        headline: "Agents do the legwork. A recruiter makes every call.",
+        body: "Every Newport search moves through the same four stages. At each one, an agent does the work that rewards speed and coverage, and a recruiter makes the decision.",
+        steps: [
+          { title: "The brief", agent: "scout", agentDoes: "Turns your job description into a search profile and maps where the people who fit are working today.", recruiter: "Talks the role through with you and confirms the profile before the search starts." },
+          { title: "The search", agent: "duke", agentDoes: "Works the whole market for people who match, scores each one against the profile, and builds the shortlist.", recruiter: "Reviews every name on it. Nobody reaches you on a score alone." },
+          { title: "The outreach", agent: "finn", agentDoes: "Drafts the first message to each candidate and answers their questions about the role.", recruiter: "Approves every message before it goes out, and steps in the moment a candidate wants a person." },
+          { title: "The decision", agent: "beacon", agentDoes: "Keeps the search in sync: who is at which stage, and what is waiting on whom.", recruiter: "Interviews the candidates, presents the people worth your time, and stays with you through offer and close." },
+        ],
+        note: "Agents find, draft, score and coordinate. Recruiters decide, approve and hire.",
+      },
+      {
         type: "cards",
         eyebrow: "Their Capabilities",
         headline: "What the agents actually do",

@@ -446,6 +446,44 @@ console.log("\nhome page");
   await p.close();
 }
 
+// ------------------------------------------------------ how a search runs --
+// The platform page shows the search stage by stage. Each stage pairs an agent's
+// work with a recruiter's decision, and the copy never has an agent send, decide
+// or hire. No timings appear: none are published.
+console.log("\nhow a search runs");
+{
+  const h = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  await h.goto(BASE + "/agentic-platform/", { waitUntil: "networkidle" });
+  const steps = await h.$$eval("#how-a-search-runs ol.steps > li", (lis) => lis.map((li) => ({
+    title: li.querySelector(".step__title").textContent,
+    agent: li.querySelector('[data-who="agent"] .step__who').textContent,
+    agentText: li.querySelector('[data-who="agent"] p').textContent,
+    recruiter: li.querySelector('[data-who="recruiter"] p').textContent,
+    img: li.querySelector('[data-who="agent"] img'),
+    drawn: (() => { const i = li.querySelector('[data-who="agent"] img'); i.loading = "eager"; return i.getAttribute("src"); })(),
+  })));
+  ok("four stages, in order", steps.map((s) => s.title).join("|") === "The brief|The search|The outreach|The decision", JSON.stringify(steps.map((s) => s.title)));
+  ok("each stage names its agent", steps.map((s) => s.agent).join("|") === "Scout|Duke|Finn|Beacon");
+  ok("each stage has a recruiter decision", steps.every((s) => s.recruiter.trim().length > 20));
+  ok("no agent sends, decides or hires", steps.every((s) => !/\b(sends?|decides?|hires?|approves?|submits?)\b/i.test(s.agentText)), JSON.stringify(steps.map((s) => s.agentText)));
+  // The step counters (1 to 4) are the only digits allowed in the section.
+  const text = await h.$eval("#how-a-search-runs", (el) => { const c = el.cloneNode(true); c.querySelectorAll(".step__n").forEach((n) => n.remove()); return c.textContent; });
+  ok("no figure or timing is stated", !/\d/.test(text), text.match(/\S*\d\S*/g)?.join(" "));
+  for (const s of steps) {
+    const res = await h.request.get(new URL(s.drawn, BASE + "/").href);
+    ok(`${s.agent}'s avatar is served`, res.status() === 200, s.drawn);
+  }
+  await h.close();
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await p.goto(BASE + "/agentic-platform/", { waitUntil: "networkidle" });
+  ok("stages stack on a phone without sideways scroll", await p.evaluate(() => {
+    const lis = [...document.querySelectorAll("#how-a-search-runs ol.steps > li")];
+    const oneColumn = lis.every((li, i) => i === 0 || li.getBoundingClientRect().top > lis[i - 1].getBoundingClientRect().top);
+    return oneColumn && document.documentElement.scrollWidth <= window.innerWidth;
+  }));
+  await p.close();
+}
+
 // ----------------------------------------------------------- contact form --
 // The form must never swallow an enquiry: it either reaches the endpoint or
 // hands the visitor a prefilled email. These checks never touch a real

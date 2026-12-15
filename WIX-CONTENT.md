@@ -204,7 +204,17 @@ Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Sched
 Every Newport search is run by a team of agents who split the work the way it should be split — relationships, market navigation, candidate experience, and market intelligence.
 Buttons: [Meet the Agents] → `/agentic-platform/meet-the-agents`
 
-### Section 3 — Card grid
+### Section 3 — Numbered steps
+*Eyebrow:* How a Search Runs  
+**Agents do the legwork. A recruiter makes every call.**  
+Every Newport search moves through the same four stages. At each one, an agent does the work that rewards speed and coverage, and a recruiter makes the decision.
+1. **The brief** — Agent (Scout): Turns your job description into a search profile and maps where the people who fit are working today. Your recruiter: Talks the role through with you and confirms the profile before the search starts.
+2. **The search** — Agent (Duke): Works the whole market for people who match, scores each one against the profile, and builds the shortlist. Your recruiter: Reviews every name on it. Nobody reaches you on a score alone.
+3. **The outreach** — Agent (Finn): Drafts the first message to each candidate and answers their questions about the role. Your recruiter: Approves every message before it goes out, and steps in the moment a candidate wants a person.
+4. **The decision** — Agent (Beacon): Keeps the search in sync: who is at which stage, and what is waiting on whom. Your recruiter: Interviews the candidates, presents the people worth your time, and stays with you through offer and close.
+Agents find, draft, score and coordinate. Recruiters decide, approve and hire.
+
+### Section 4 — Card grid
 *Eyebrow:* Their Capabilities  
 **What the agents actually do**  
 - **Talent Discovery Agents** — Continuously source active and passive candidates across every channel, building living pipelines instead of one-time lists.
@@ -213,7 +223,7 @@ Buttons: [Meet the Agents] → `/agentic-platform/meet-the-agents`
 - **Talent Intelligence Agents** — Synthesize market data, compensation benchmarks, and competitor signals into briefings your team and your hiring managers can act on.
 - **Recruiting Operations Agents** — Handle scheduling, status tracking, data hygiene, and reporting so nothing slips and everyone stays aligned.
 
-### Section 4 — Split feature
+### Section 5 — Split feature
 *Eyebrow:* The Model  
 **Agents handle scale. Humans handle judgment.**  
 Every Newport search runs on a simple division of labor. The agents work the parts of recruiting that reward speed, repetition, and coverage. The recruiters work the parts that reward experience, empathy, and trust. You get both — without choosing between them.
@@ -221,7 +231,7 @@ Every Newport search runs on a simple division of labor. The agents work the par
 - Recruiters: qualify, advise, advocate, negotiate, close
 - You: a faster search with a human you actually trust
 
-### Section 5 — Stats band
+### Section 6 — Stats band
 *Eyebrow:* Benefits  
 **What an agentic workforce changes**  
 - [object Object]
@@ -229,7 +239,7 @@ Every Newport search runs on a simple division of labor. The agents work the par
 - [object Object]
 - [object Object]
 
-### Section 6 — Call to action
+### Section 7 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
 Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`

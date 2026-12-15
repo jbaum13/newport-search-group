@@ -236,7 +236,7 @@
   if (!reduce && "IntersectionObserver" in window) {
     document.documentElement.classList.add("anim");
     var selectors = [
-      ".section__head", ".card", ".split", ".statband .stat",
+      ".section__head", ".card", ".step", ".split", ".statband .stat",
       ".pills", ".ctaband", ".form-wrap", ".jobsearch"
     ];
     var targets = [];
