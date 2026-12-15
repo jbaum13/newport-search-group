@@ -83,6 +83,15 @@ Every page has a 1200 x 630 share image written with its own eyebrow and headlin
 - The smoke test fails while the manifest and the content disagree, so a stale picture cannot ship.
 - `src/share-images.js` decides which picture each page carries. Never edit a picture by hand.
 
+## Accessibility
+
+The smoke test checks two things on every built page, job pages included, because both were live defects in December 2026:
+
+- **Headings:** one `h1`, and no level skipped on the way down. Footer column titles and the contact aside are `h2`s styled small. A job description's headings are levelled by `levelHeadings()` in `src/jobs-feed.js`, since recruiters write them at any level.
+- **Contrast:** every piece of text against the solid ground behind it, 4.5:1 (3:1 for large text). `--steel-300` is for navy grounds only; on paper or the tinted ground use `--steel-500`.
+
+Neither check needs a dependency. For a fuller audit, run axe-core against `dist/` by hand.
+
 ## Repo settings
 
 `.claude/settings.json` is committed and carries this repo's allowed commands (build, test, read-only git and gh). `.claude/settings.local.json` stays machine-local and gitignored — put anything personal there, not in the shared file.
