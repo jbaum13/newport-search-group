@@ -73,6 +73,15 @@ function sanitize(html = "") {
     .trim();
 }
 
+// A description's headings sit directly under the page's h1 (the job title), so
+// the shallowest level the recruiter used becomes h2 and deeper ones follow with
+// no level skipped. Screen-reader users move through a page by its headings.
+function levelHeadings(html = "") {
+  const used = [...new Set([...html.matchAll(/<h([2-4])>/g)].map((m) => +m[1]))].sort();
+  if (!used.length) return html;
+  return html.replace(/<(\/?)h([2-4])>/g, (_, close, n) => `<${close}h${2 + used.indexOf(+n)}>`);
+}
+
 const plain = (html = "") => sanitize(html).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 
@@ -109,7 +118,7 @@ function toJob(p, slug) {
     : mode === "hybrid" ? (place ? `${place} (Hybrid)` : "Hybrid")
     : place;
   const [typeLabel, typeSchema] = EMPLOYMENT[clean(p.employmentType)] || ["", ""];
-  const descriptionHtml = sanitize(p.jobDescription);
+  const descriptionHtml = levelHeadings(sanitize(p.jobDescription));
   return {
     id,
     // Title slug + the end of the posting id keeps URLs readable and unique.
@@ -165,4 +174,4 @@ async function fetchJobs(slug) {
   }
 }
 
-module.exports = { fetchJobs, toJob, sanitize, slugify, boardUrl, postingUrl };
+module.exports = { fetchJobs, toJob, sanitize, levelHeadings, slugify, boardUrl, postingUrl };

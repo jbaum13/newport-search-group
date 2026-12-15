@@ -5,7 +5,7 @@
 //   node test/jobs-feed.check.js
 const assert = require("node:assert/strict");
 const http = require("node:http");
-const { fetchJobs, toJob, boardUrl } = require("../src/jobs-feed");
+const { fetchJobs, toJob, boardUrl, levelHeadings } = require("../src/jobs-feed");
 
 let failed = 0;
 const ok = (name, fn) => {
@@ -83,6 +83,13 @@ ok("Apply opens the role's page on the Spott board", () => {
 });
 ok("descriptions keep formatting and lose scripts, links and attributes", () => {
   assert.equal(onsite.descriptionHtml, "<h2>About the Role</h2><p>Run a two-shift plant.</p><ul><li>Lead 120 people</li></ul>");
+});
+ok("a description's headings start at h2 and skip no level", () => {
+  // Recruiters write h3 sections straight under the title; the page's h1 is the job title.
+  assert.equal(levelHeadings("<h3>The opportunity</h3><p>x</p><h3>Requirements</h3>"), "<h2>The opportunity</h2><p>x</p><h2>Requirements</h2>");
+  assert.equal(levelHeadings("<h2>A</h2><h4>B</h4><h4>C</h4>"), "<h2>A</h2><h3>B</h3><h3>C</h3>");
+  assert.equal(levelHeadings("<h2>A</h2><h3>B</h3>"), "<h2>A</h2><h3>B</h3>");
+  assert.equal(levelHeadings("<p>No headings</p>"), "<p>No headings</p>");
 });
 ok("the card summary is body text, without the heading", () => assert.equal(onsite.summary, "Run a two-shift plant. Lead 120 people"));
 

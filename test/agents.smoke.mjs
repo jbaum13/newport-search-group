@@ -538,6 +538,74 @@ console.log("\nhow a search runs");
   await p.close();
 }
 
+// ----------------------------------------------------------- accessibility --
+// Guards for the defects an axe audit found in December 2026: headings that
+// skipped a level on every page, and grey text too faint to read on light
+// grounds. Both are checked on every built page, with no extra dependency.
+console.log("\naccessibility");
+{
+  const { readdir } = await import("node:fs/promises");
+  const walkPages = async (dir) => (await Promise.all((await readdir(dir, { withFileTypes: true })).map((e) => e.isDirectory() ? walkPages(path.join(dir, e.name)) : e.name === "index.html" ? [path.join(dir, e.name)] : []))).flat();
+  const files = (await walkPages(DIST)).filter((f) => !/duke-and-scout|what-is-an-agentic-staffing-company/.test(f)); // redirect stubs
+  const routes = files.map((f) => "/" + path.relative(DIST, path.dirname(f)).split(path.sep).join("/") + "/").map((r) => r === "//" ? "/" : r);
+
+  // Heading order, from the markup: one h1, and no level skipped on the way down.
+  const badHeadings = [];
+  for (const f of files) {
+    const levels = [...(await readFile(f, "utf8")).matchAll(/<h([1-6])[\s>]/g)].map((m) => +m[1]);
+    const h1s = levels.filter((l) => l === 1).length;
+    const skip = levels.findIndex((l, i) => i > 0 && l > levels[i - 1] + 1);
+    if (h1s !== 1 || levels[0] !== 1 || skip !== -1) badHeadings.push(`${path.relative(DIST, f)} [${levels.join("")}]`);
+  }
+  ok("every page has one h1 and no skipped heading level", files.length >= 25 && badHeadings.length === 0, badHeadings.slice(0, 4).join(" ") || `${files.length} pages`);
+
+  // Text contrast, measured in the browser: every element that holds text is
+  // compared with the solid ground behind it. Text over a picture or a gradient
+  // is skipped, since no single ratio describes it.
+  const a = await browser.newPage({ viewport: { width: 1366, height: 900 }, reducedMotion: "reduce" });
+  const faint = [];
+  let measured = 0;
+  for (const r of routes) {
+    await a.goto(BASE + r, { waitUntil: "load" });
+    const res = await a.evaluate(() => {
+      const rgba = (c) => { const m = c.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m[3] === undefined ? 1 : m[3] }; };
+      const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+      const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 });
+      const groundOf = (el) => {
+        const layers = [];
+        for (let n = el; n; n = n.parentElement) {
+          const cs = getComputedStyle(n);
+          if (cs.backgroundImage !== "none") return null; // picture or gradient
+          const bg = rgba(cs.backgroundColor);
+          if (bg.a > 0) { layers.push(bg); if (bg.a === 1) break; }
+        }
+        let ground = { r: 255, g: 255, b: 255, a: 1 };
+        for (const l of layers.reverse()) ground = over(l, ground);
+        return ground;
+      };
+      const out = []; let n = 0;
+      for (const el of document.querySelectorAll("body *")) {
+        if (!el.childNodes.length || ![...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) continue;
+        const cs = getComputedStyle(el), box = el.getBoundingClientRect();
+        if (cs.visibility === "hidden" || cs.display === "none" || box.width === 0 || box.height === 0 || el.closest("[hidden],[aria-hidden='true'],.skip-link,.sr-only,select,option")) continue;
+        if (cs.webkitTextFillColor && rgba(cs.webkitTextFillColor).a === 0) continue; // gradient-filled accent word
+        let dim = 1; for (let p = el; p; p = p.parentElement) dim *= +getComputedStyle(p).opacity;
+        const ground = groundOf(el); if (!ground) continue;
+        const ink = rgba(cs.color); const shown = over({ ...ink, a: ink.a * dim }, ground);
+        const l1 = lum(shown), l2 = lum(ground), ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        const px = parseFloat(cs.fontSize), large = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700);
+        n++;
+        if (ratio < (large ? 3 : 4.5)) out.push(`${el.className || el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 30)}" ${ratio.toFixed(2)}:1`);
+      }
+      return { out, n };
+    });
+    measured += res.n;
+    for (const o of res.out) faint.push(`${r} ${o}`);
+  }
+  await a.close();
+  ok("no text is too faint to read on its ground (4.5:1, 3:1 large)", measured > 1500 && faint.length === 0, faint.slice(0, 5).join(" | ") || `${measured} text elements on ${routes.length} pages`);
+}
+
 // --------------------------------------------------------- contact intents --
 // The site's main button must lead somewhere that captures the request, and the
 // contact page must fit why the visitor came.

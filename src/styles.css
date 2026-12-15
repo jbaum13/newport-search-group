@@ -354,12 +354,12 @@ a.card:hover .card__icon { background: var(--blue-btn); color: #fff; transform: 
   background: #fff; color: var(--ink); width: 100%;
 }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(5,112,195,.15);
+  outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(5,112,195,.35);
 }
 .field--full { grid-column: 1 / -1; }
 .form .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .contact-aside { background: var(--paper-2); border-radius: var(--radius-lg); padding: 1.8rem; }
-.contact-aside h3 { margin-top: 0; }
+.contact-aside h2 { margin-top: 0; font-size: 1.3rem; letter-spacing: -.01em; }
 .contact-aside a { color: var(--blue); font-weight: 600; }
 .form-note { font-size: 0.85rem; color: var(--steel-500); }
 .field[hidden], .form-intent-note[hidden] { display: none; }
@@ -386,13 +386,14 @@ a.card:hover .card__icon { background: var(--blue-btn); color: #fff; transform: 
 .job-card h3 { margin-bottom: 0.25rem; }
 .job-card__meta { color: var(--blue-btn); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.6rem; }
 .jobs-empty { background: #fff; border: 1px solid var(--line-dark); border-radius: var(--radius); padding: 1.6rem; }
-.job-desc h2 { font-size: 1.3rem; }
-.job-desc h3 { font-size: 1.12rem; margin: 1.8rem 0 0.6rem; }
+/* A description's top-level headings are h2 (jobs-feed.js levels them); they keep the size they always had. */
+.job-desc h2 { font-size: 1.12rem; letter-spacing: -0.01em; margin: 1.8rem 0 0.6rem; }
+.job-desc h3 { font-size: 1rem; letter-spacing: 0; margin: 1.4rem 0 0.5rem; }
 .job-apply {
   display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap;
   margin-top: 2.4rem; padding: 1.4rem 1.6rem; background: var(--paper-2); border-radius: var(--radius-lg);
 }
-.job-apply h3 { margin: 0 0 0.3rem; }
+.job-apply h2 { font-size: 1.3rem; letter-spacing: -0.01em; margin: 0 0 0.3rem; }
 .job-apply p { margin: 0; color: var(--steel-500); font-size: 0.97rem; }
 
 /* ---- Proof: trust strip ---- */
@@ -403,10 +404,12 @@ a.card:hover .card__icon { background: var(--blue-btn); color: #fff; transform: 
 }
 .logostrip .strip-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.6rem; }
 .logostrip .strip-items span {
-  font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--steel-300);
-  opacity: .85; transition: color .2s ease, opacity .2s ease; white-space: nowrap;
+  /* steel-500 on the tinted ground is 5.0:1. steel-300 at 85% was 2.0:1 and could not be read. */
+  font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--steel-500);
+  transition: color .2s ease; white-space: nowrap;
 }
-.logostrip .strip-items span:hover { color: var(--ink); opacity: 1; }
+.section--dark .logostrip .strip-items span { color: var(--steel-300); }
+.logostrip .strip-items span:hover { color: var(--ink); }
 .section--dark .logostrip .strip-items span:hover { color: #fff; }
 
 /* ---- Proof: testimonial ---- */
@@ -426,7 +429,9 @@ a.card:hover .card__icon { background: var(--blue-btn); color: #fff; transform: 
 .section--dark .testimonial figcaption { color: var(--steel-300); }
 
 /* ---- Articles ---- */
-.article-meta { color: var(--steel-300); font-size: 0.95rem; margin-top: 0.4rem; }
+/* steel-300 only reads on navy (the article and job headers). On paper the meta line takes steel-500 (5.4:1). */
+.article-meta { color: var(--steel-500); font-size: 0.95rem; margin-top: 0.4rem; }
+.breadcrumb-hero .article-meta, .section--dark .article-meta { color: var(--steel-300); }
 .article-card .cat {
   display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue);
@@ -469,7 +474,7 @@ a.card:hover .card__icon { background: var(--blue-btn); color: #fff; transform: 
 .footer-top { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 2rem; }
 .footer-brand .brand { color: #fff; margin-bottom: 0.8rem; }
 .footer-brand p { max-width: 32ch; font-size: 0.94rem; }
-.footer-col h4 { color: #fff; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.9rem; }
+.footer-col__title { color: #fff; font-weight: 700; line-height: 1.3; margin-top: 0; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.9rem; }
 .footer-col a { display: block; padding: 0.28rem 0; font-size: 0.93rem; }
 .footer-col a:hover { color: #fff; }
 .footer-bottom {

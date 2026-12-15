@@ -117,7 +117,7 @@ function renderFooter() {
     const extAttrs = ext ? ' target="_blank" rel="noopener noreferrer"' : "";
     return `<a href="${href}"${extAttrs}>${esc(l.label)}</a>`;
   };
-  const cols = footer.columns.map((c) => `<div class="footer-col"><h4>${esc(c.title)}</h4>${c.links.map(footerLink).join("")}</div>`).join("");
+  const cols = footer.columns.map((c) => `<div class="footer-col"><h2 class="footer-col__title">${esc(c.title)}</h2>${c.links.map(footerLink).join("")}</div>`).join("");
   return `<footer class="site-footer"><div class="container">
     <div class="footer-top">
       <div class="footer-brand">
@@ -228,7 +228,7 @@ function renderJobBody(j) {
     <article class="section"><div class="container"><div class="prose job-desc">
       ${j.descriptionHtml}
       <div class="job-apply">
-        <div><h3>Interested in this role?</h3><p>Applying takes a few minutes. Your application goes straight to the Newport recruiter running this search.</p></div>
+        <div><h2>Interested in this role?</h2><p>Applying takes a few minutes. Your application goes straight to the Newport recruiter running this search.</p></div>
         ${applyBtn(j)}
       </div>
       <p class="prose-back"><a href="${hrefFor("/jobs")}">&larr; All open roles</a></p>
@@ -635,7 +635,7 @@ const renderers = {
         <p class="form-note">We use these details only to reply to your enquiry. See our <a href="${hrefFor("/privacy-policy")}">Privacy Policy</a>.</p>
       </form>
       <aside class="contact-aside">
-        <h3>Talk to a recruiter</h3>
+        <h2>Talk to a recruiter</h2>
         <p class="muted">Prefer to reach us directly? We respond fast.</p>
         <p><strong>Email</strong><br><a href="mailto:${esc(site.emailTo || site.email)}">${esc(site.email)}</a></p>
         <p><strong>Phone</strong><br><a href="tel:${esc(site.phone.replace(/[^\d+]/g, ""))}">${esc(site.phone)}</a></p>
