@@ -403,6 +403,34 @@ console.log("\nshared behaviour");
     /property="article:published_time" content="2026-07-06"/.test(articleHtml));
   const homeHtml = await readFile(path.join(DIST, "index.html"), "utf8");
   ok("non-article pages stay og:type website", /property="og:type" content="website"/.test(homeHtml) && !/"@type":"Article"/.test(homeHtml));
+  // Structured data: every page below home carries a breadcrumb trail whose last
+  // item is the page itself; pages that describe a service say so; home is the WebSite.
+  const ldOf = async (file) => [...(await readFile(path.join(DIST, file), "utf8")).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+  const typed = (lds, t) => lds.find((x) => x["@type"] === t);
+  const rpo = await ldOf("staffing-solutions/rpo/index.html");
+  const crumbs = typed(rpo, "BreadcrumbList")?.itemListElement || [];
+  ok("breadcrumb trail runs Home > Staffing Solutions > RPO", crumbs.map((c) => c.name).join(" > ") === "Home > Staffing Solutions > RPO", JSON.stringify(crumbs.map((c) => c.name)));
+  ok("breadcrumb ends on the page's own URL", crumbs.at(-1)?.item === "https://newportsg.com/staffing-solutions/rpo/" && crumbs.every((c, i) => c.position === i + 1));
+  ok("a hiring-model page is marked up as a Service", typed(rpo, "Service")?.name === "RPO" && typed(rpo, "Service")?.provider?.name === "Newport Search Group");
+  ok("an industry page is marked up as a Service", !!typed(await ldOf("industries/cybersecurity/index.html"), "Service"));
+  const homeLd = await ldOf("index.html");
+  ok("home is the WebSite and has no breadcrumb", !!typed(homeLd, "WebSite") && !typed(homeLd, "BreadcrumbList") && !typed(homeLd, "Service"));
+  const articleTypes = (await ldOf("resources/what-is-an-ai-native-recruiting-platform/index.html")).map((x) => x["@type"]).sort().join();
+  ok("an article keeps its Article markup and gains a breadcrumb", articleTypes === "Article,BreadcrumbList,Organization", articleTypes);
+  ok("the About page is not called a Service", !typed(await ldOf("about/index.html"), "Service"));
+
+  // /llms.txt: the plain-text map for AI assistants. Every link in it is a real page.
+  const llms = await readFile(path.join(DIST, "llms.txt"), "utf8");
+  ok("llms.txt opens with the site name and a summary", /^# Newport Search Group\n\n> Newport Search Group is an AI-native recruiting platform\./.test(llms));
+  const llmsLinks = [...llms.matchAll(/\]\((https:\/\/newportsg\.com[^)]*)\)/g)].map((m) => m[1]);
+  const missing = [];
+  for (const u of llmsLinks) { try { await readFile(path.join(DIST, new URL(u).pathname, "index.html")); } catch { missing.push(u); } }
+  ok("every llms.txt link is a built page", llmsLinks.length >= 20 && missing.length === 0, missing.join(" ") || `${llmsLinks.length} links`);
+  ok("llms.txt links use the trailing-slash form", llmsLinks.every((u) => u.endsWith("/")));
+  const feedCount = ((await readFile(path.join(DIST, "feed.xml"), "utf8")).match(/<item>/g) || []).length;
+  const llmsArticles = (llms.match(/\/resources\/[a-z0-9-]+\/\)/g) || []).length;
+  ok("llms.txt lists every article in the feed", feedCount > 0 && llmsArticles === feedCount, `${llmsArticles} of ${feedCount}`);
+  ok("llms.txt points at /jobs and lists no individual role", /\/jobs\/\)/.test(llms) && !/\/jobs\/[a-z0-9-]+\//.test(llms));
   const sitemap = await readFile(path.join(DIST, "sitemap.xml"), "utf8");
   ok("sitemap dates articles", /what-is-an-ai-native-recruiting-platform\/<\/loc><lastmod>2026-07-06<\/lastmod>/.test(sitemap));
   ok("sitemap does not invent dates for static pages", /<loc>https:\/\/newportsg\.com\/about\/<\/loc><\/url>/.test(sitemap));

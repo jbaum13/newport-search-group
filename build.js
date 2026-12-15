@@ -251,6 +251,77 @@ function articleLd(a) {
   }).replace(/</g, "\\u003c");
 }
 
+// ---- search and AI visibility ---------------------------------------------
+// A page's plain name: the part of its <title> before the site name.
+const pageName = (p) => (p.route === "/" ? site.name : p.title.split("|")[0].trim());
+const ldJson = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
+const orgRef = () => ({ "@type": "Organization", name: site.name, url: `https://${site.domain}` });
+
+// BreadcrumbList for every page below the home page, built from the route:
+// /a/b -> Home > A > B. A level with no page of its own is skipped, not invented.
+function breadcrumbLd(page, all) {
+  if (page.route === "/" || page.route === "/404.html") return "";
+  const parts = page.route.split("/").filter(Boolean);
+  const trail = [{ name: "Home", route: "/" }];
+  parts.forEach((_, i) => {
+    const route = "/" + parts.slice(0, i + 1).join("/");
+    const hit = route === page.route ? page : all.find((x) => x.route === route);
+    if (hit) trail.push({ name: hit.article ? hit.article.title : hit.job ? hit.job.title : pageName(hit), route });
+  });
+  return ldJson({
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: absUrl(t.route) })),
+  });
+}
+
+// Service markup for the pages that describe something Newport sells: each
+// hiring model, the staffing-industry practice, and each industry practice.
+const isServicePage = (route) => /^\/staffing-solutions\/[^/]+$|^\/industries\/[^/]+$|^\/staffing-industry$/.test(route);
+function serviceLd(page) {
+  if (!isServicePage(page.route)) return "";
+  return ldJson({
+    "@context": "https://schema.org", "@type": "Service",
+    name: pageName(page), description: page.description, serviceType: "Recruiting and staffing",
+    provider: orgRef(), url: absUrl(page.route),
+  });
+}
+
+// WebSite markup on the home page only.
+const websiteLd = () => ldJson({
+  "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: `https://${site.domain}/`,
+  description: site.positioning, publisher: orgRef(), inLanguage: "en",
+});
+
+// /llms.txt: a plain-text map of the site for AI assistants and answer engines
+// (llmstxt.org). Everything in it comes from src/content.js and src/articles.js,
+// so it can say nothing the pages do not. Job pages change hourly, so it points
+// at /jobs instead of listing roles.
+function llmsTxt() {
+  const line = (p) => `- [${pageName(p)}](${absUrl(p.route)}): ${p.description}`;
+  const at = (re) => pages.filter((p) => re.test(p.route));
+  const group = (title, list) => (list.length ? `## ${title}\n\n${list.map(line).join("\n")}\n` : "");
+  return [
+    `# ${site.name}`,
+    "",
+    `> ${site.positioning}`,
+    "",
+    `${site.name} (${site.legalName}) is a recruiting and staffing firm. Tagline: ${site.tagline}`,
+    "",
+    "How the work is split: AI agents find, draft, score and coordinate. Recruiters decide, approve and hire. No agent sends outreach or submits a candidate without a recruiter's approval.",
+    "",
+    `Contact: ${site.email}, ${site.phone}, ${absUrl("/contact")}`,
+    "",
+    group("Platform", at(/^\/agentic-platform/)),
+    group("Hiring models", at(/^\/staffing-solutions/)),
+    group("For staffing and search firms", at(/^\/staffing-industry$/)),
+    group("Industries", at(/^\/industries/)),
+    group("Candidates", at(/^\/jobs$/)),
+    `## Articles\n\n${sortedArticles.map((a) => `- [${a.title}](${absUrl(articleRoute(a))}): ${a.excerpt}`).join("\n")}\n`,
+    group("Company", at(/^\/(about|resources|contact)$/)),
+    group("Optional", at(/^\/(nda|privacy-policy|sms-terms)$/)),
+  ].join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+}
+
 // schema.org JobPosting for a job page — makes it eligible for Google's job results.
 function jobPostingLd(j) {
   const ld = {
@@ -622,7 +693,8 @@ function agentConfigScript() {
   return `<script>window.NEWPORT_AGENT_CONFIG=${JSON.stringify(cfg)};</script>`;
 }
 
-function renderPage(page) {
+const ldTag = (json) => (json ? `<script type="application/ld+json">${json}</script>\n` : "");
+function renderPage(page, all = pages) {
   const body = page.article
     ? renderArticleBody(page.article)
     : page.job
@@ -657,7 +729,7 @@ ${page.article ? `<meta property="article:published_time" content="${esc(page.ar
     description: site.positioning, url: `https://${site.domain}`, email: site.email, telephone: site.phone,
     slogan: site.tagline, logo: `https://${site.domain}/assets/logo.png`,
   })}</script>
-${page.article ? `<script type="application/ld+json">${articleLd(page.article)}</script>\n` : ""}${page.job ? `<script type="application/ld+json">${jobPostingLd(page.job)}</script>\n` : ""}</head>
+${page.route === "/" ? `<script type="application/ld+json">${websiteLd()}</script>\n` : ""}${ldTag(breadcrumbLd(page, all))}${ldTag(serviceLd(page))}${page.article ? `<script type="application/ld+json">${articleLd(page.article)}</script>\n` : ""}${page.job ? `<script type="application/ld+json">${jobPostingLd(page.job)}</script>\n` : ""}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 ${renderHeader(page.route)}
@@ -702,7 +774,7 @@ function buildSite() {
     fs.copyFileSync(nda, out);
   }
   const allPages = [...pages, ...articlePages, ...jobPages()];
-  for (const page of allPages) writeFile(outFileFor(page.route), renderPage(page));
+  for (const page of allPages) writeFile(outFileFor(page.route), renderPage(page, allPages));
   // Branded 404 (GitHub Pages serves /404.html for unknown routes)
   writeFile(path.join(DIST, "404.html"), renderPage({
     route: "/404.html",
@@ -754,6 +826,7 @@ function buildSite() {
   const urls = allPages.map((p) => `  <url><loc>${absUrl(p.route)}</loc>${lastmod(p) ? `<lastmod>${lastmod(p)}</lastmod>` : ""}</url>`).join("\n");
   writeFile(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   writeFile(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https://${site.domain}/sitemap.xml\n`);
+  writeFile(path.join(DIST, "llms.txt"), llmsTxt());
   // RSS feed of articles — powers auto-posting (Buffer / n8n RSS trigger) and readers.
   const feedItems = sortedArticles.map((a) => `    <item>
       <title>${esc(a.title)}</title>
