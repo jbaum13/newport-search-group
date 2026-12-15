@@ -564,6 +564,11 @@ console.log("\ncontact intents");
   await at("?intent=subscribe");
   const sub = await state();
   ok("subscribe intent asks only for what it needs", sub.need === "Newsletter Subscription" && sub.button === "Subscribe" && sub.hidden.join() === "phone,message", JSON.stringify(sub));
+  await at("?intent=candidate");
+  const cand = await state();
+  const candNote = await c.textContent(".form-intent-note");
+  ok("candidate intent speaks to a candidate, not an employer", cand.h1 === "Tell us what you're looking for." && cand.button === "Send my details" && cand.need === "Candidate: looking for a role" && cand.hidden.join() === "hiringNeed" && (await c.textContent('label[for="company"]')) === "Current employer (optional)", JSON.stringify(cand));
+  ok("candidate form says it cannot take a file and where a resume goes", /cannot take attachments/.test(candNote) && /Apply now/.test(candNote) && (await c.locator('form[data-contact] input[type="file"]').count()) === 0, candNote);
   await at("?intent=%3Cscript%3E");
   const junk = await state();
   ok("an unknown intent leaves the general form", junk.h1 === plain.h1 && junk.button === plain.button && junk.need === plain.need);
@@ -582,6 +587,17 @@ console.log("\ncontact intents");
     }
   }
   ok("every consultation button opens the request form", consultButtons >= 8 && offenders.length === 0, offenders.join(" ") || `${consultButtons} buttons`);
+
+  // The site has no upload. Nothing on it, and nothing Finn says, may promise one.
+  const promises = [];
+  for (const file of await walk(DIST)) {
+    const text = (await readFile(file, "utf8")).replace(/<script[^>]*>.*?<\/script>/gs, "");
+    const hit = text.match(/submit your resume|upload your resume|resume form/i);
+    if (hit) promises.push(`${path.relative(DIST, file)}: "${hit[0]}"`);
+  }
+  const finnSrc = await readFile(path.join(DIST, "finn.js"), "utf8").catch(() => "");
+  const finnHit = finnSrc.match(/submit your resume|upload your resume|resume form|resume through the/i);
+  ok("no page or Finn answer promises a resume upload", promises.length === 0 && finnSrc.length > 0 && !finnHit, promises.join(" ") || (finnHit ? `finn.js: "${finnHit[0]}"` : ""));
 }
 
 // ----------------------------------------------------------- contact form --

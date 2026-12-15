@@ -80,26 +80,28 @@
         id: "jobs",
         match: /\b(jobs?\b|roles?\b|opening|opportunit|position|vacanc|hiring for|what.*available|find me)/i,
         reply:
-          "<p>Open roles live on the Jobs page — you can search there and submit your resume in the same place.</p>" +
+          "<p>Open roles live on the Jobs page. You can search there, and each role has its own page with an Apply now button.</p>" +
           "<p>Newport recruits across engineering, manufacturing, cybersecurity, executive, sales, staffing-industry, " +
           "and operations roles. I don’t hold the live requisition list myself, so the search page is the accurate source.</p>",
-        cites: [{ label: "Browse jobs", href: JOBS }, { label: "Submit your resume", href: CONTACT + "?intent=candidate" }],
+        cites: [{ label: "Browse jobs", href: JOBS }, { label: "Tell us what you're looking for", href: CONTACT + "?intent=candidate" }],
         actions: ["Start an application", "Talk to a recruiter"],
       },
       {
         id: "apply",
         match: /\b(appl(y|ication)|submit|resume|cv\b|upload|get started|sign up)/i,
         reply:
-          "<p>Applying takes one step: send us your resume through the candidate form and it reaches a Newport recruiter directly.</p>" +
-          "<p>You’ll be asked for your name, email, and what you’re looking for. Phone and LinkedIn are optional.</p>",
-        cites: [{ label: "Submit your resume", href: CONTACT + "?intent=candidate" }],
+          "<p>To apply for a role, open it on the Jobs page and choose Apply now. The application form there takes your resume, " +
+          "and your application lands with Newport’s recruiters on that role.</p>" +
+          "<p>No role that fits yet? Tell us what you’re looking for through the candidate form: your name, your email, and the role you want. " +
+          "That form can’t take attachments, so a recruiter will ask for your resume by email.</p>",
+        cites: [{ label: "Browse jobs", href: JOBS }, { label: "Tell us what you're looking for", href: CONTACT + "?intent=candidate" }],
         actions: ["What happens next?", "Talk to a recruiter"],
       },
       {
         id: "next_step",
         match: /\b(next step|what happens|after (i|you)|hear back|timeline|how long|when will)/i,
         reply:
-          "<p>Once your resume is in, a Newport recruiter reviews it against active searches. If there’s a genuine fit, " +
+          "<p>Once your application or your details are in, a Newport recruiter reviews them against active searches. If there’s a genuine fit, " +
           "a person reaches out — we don’t auto-blast candidates into processes.</p>" +
           "<p>I can’t see individual application status, so if you’re following up on something specific, a recruiter is the right next stop.</p>",
         actions: ["Talk to a recruiter"],
@@ -158,7 +160,7 @@
         id: "privacy",
         match: /\b(privacy|my data|gdpr|delete my|my information|share my)/i,
         reply:
-          "<p>Anything you send through the resume form goes to Newport recruiters only. I don’t store our conversation " +
+          "<p>Anything you send through the candidate form goes to Newport recruiters only. I don’t store our conversation " +
           "anywhere beyond this browser tab, and I don’t have access to candidate records.</p>" +
           '<p>For any request about your data, email <a href="mailto:' + EMAIL + '">' + EMAIL + "</a> and a person will handle it.</p>",
         actions: ["Talk to a recruiter"],

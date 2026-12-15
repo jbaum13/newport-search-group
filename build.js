@@ -574,13 +574,13 @@ const renderers = {
   // it, so no-JS visitors still get the full list of links.
   jobsearch(s) {
     const careers = boardUrl(site.spottSlug);
-    const resume = btn({ label: "Submit Your Resume", route: "/contact?intent=candidate" }, "btn--ghost");
+    const resume = btn({ label: "Tell us what you're looking for", route: "/contact?intent=candidate" }, "btn--ghost");
     let inner;
     if (!JOBS.ok) {
       inner = `<div class="jobs-empty"><p>Browse every open role and apply online on our job board.</p>
         <div class="btn-row">${btn({ label: "View open roles", route: careers }, "btn--primary")}${resume}</div></div>`;
     } else if (!JOBS.jobs.length) {
-      inner = `<div class="jobs-empty"><p>No roles are posted right now. New searches open every week — send us your resume and we'll reach out when one fits.</p>
+      inner = `<div class="jobs-empty"><p>No roles are posted right now. Tell us what you're looking for and we'll reach out when one fits.</p>
         <div class="btn-row">${resume}</div></div>`;
     } else {
       const regions = [...new Set(JOBS.jobs.map((j) => j.area).filter(Boolean))].sort();
@@ -607,7 +607,7 @@ const renderers = {
   },
   form() {
     // The intents travel as data, not markup: main.js reads them and fits the page to ?intent=.
-    const needs = ["Request Talent", "Schedule a Consultation", "Submit Resume / Candidate", "Staffing Firm — Hire Recruiters", "RPO / Embedded Recruiting", "Executive Search", "Newsletter Subscription", "Other"];
+    const needs = ["Request Talent", "Schedule a Consultation", "Candidate: looking for a role", "Staffing Firm — Hire Recruiters", "RPO / Embedded Recruiting", "Executive Search", "Newsletter Subscription", "Other"];
     for (const [key, cfg] of Object.entries(contactIntents)) {
       if (!needs.includes(cfg.need)) throw new Error(`contactIntents.${key}.need "${cfg.need}" is not an option in the contact form.`);
     }
