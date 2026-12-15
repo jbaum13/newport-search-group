@@ -113,6 +113,8 @@ REVIEW.md lists remaining recommendations: proof/case studies, real booking, Res
 
 - Payload: `{ name, company, email, phone, hiringNeed, message, intent, page, _subject }`, sent with `Accept: application/json`. Any 2xx is success. That shape works with a form relay as-is and is what a Harbor lead endpoint should accept.
 - **Unset, or when the POST fails, the form falls back to a prefilled email** to `site.emailTo` and says so. An enquiry is never silently dropped; never reintroduce a handler that only shows a message.
+- **`/contact?intent=<key>` fits the page to the visitor.** `contactIntents` in `src/content.js` sets the headline, the preselected need, the labels and the button for `consultation`, `talent`, `recruiter`, `candidate` and `subscribe`. `build.js` ships it as JSON beside the form and `src/main.js` applies it; no intent, an unknown one, or no JavaScript leaves the general form. Copy there must not promise what the form cannot do: it sends a message, it does not book a time or take a file.
+- **Every "Schedule a Consultation" button goes to `site.schedulingUrl`**, which is the request form on the consultation intent. It used to be a `mailto:` link that opened a blank email. When a real booking page exists, put its URL there. The smoke test fails if a button on any page opens an email in place of the form.
 - The endpoint is a URL, never a key. Same rule as the agent endpoints.
 - `_gotcha` is a honeypot: a filled value reports success and sends nothing.
 - Events `contact_form_submitted` / `contact_form_email_fallback` go to a `newport-contact` DOM event and `window.dataLayer` with `hiringNeed` and `intent` only. No field values.

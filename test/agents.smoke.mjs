@@ -538,6 +538,52 @@ console.log("\nhow a search runs");
   await p.close();
 }
 
+// --------------------------------------------------------- contact intents --
+// The site's main button must lead somewhere that captures the request, and the
+// contact page must fit why the visitor came.
+console.log("\ncontact intents");
+{
+  const c = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  const at = async (q) => { await c.goto(BASE + "/contact/" + q, { waitUntil: "networkidle" }); };
+  const state = () => c.evaluate(() => ({
+    h1: document.querySelector(".breadcrumb-hero h1").textContent.trim(),
+    need: document.querySelector("#hiringNeed").value,
+    button: document.querySelector('form[data-contact] button[type="submit"]').textContent.trim(),
+    message: document.querySelector('label[for="message"]').textContent.trim(),
+    hidden: [...document.querySelectorAll("form[data-contact] .field")].filter((f) => !f.classList.contains("field--trap") && getComputedStyle(f).display === "none").map((f) => f.querySelector("input,textarea,select").name),
+  }));
+  await at("");
+  const plain = await state();
+  ok("no intent: the general form", plain.h1 === "Let's build your team." && plain.button === "Send message" && plain.hidden.length === 0, JSON.stringify(plain));
+  await at("?intent=consultation");
+  const consult = await state();
+  ok("consultation intent fits the page", consult.h1 === "Book a consultation." && consult.need === "Schedule a Consultation" && consult.button === "Request a consultation" && /when you are free/.test(consult.message), JSON.stringify(consult));
+  await at("?intent=talent");
+  const talent = await state();
+  ok("talent intent fits the page", talent.h1 === "Request talent." && talent.need === "Request Talent" && talent.button === "Request talent", JSON.stringify(talent));
+  await at("?intent=subscribe");
+  const sub = await state();
+  ok("subscribe intent asks only for what it needs", sub.need === "Newsletter Subscription" && sub.button === "Subscribe" && sub.hidden.join() === "phone,message", JSON.stringify(sub));
+  await at("?intent=%3Cscript%3E");
+  const junk = await state();
+  ok("an unknown intent leaves the general form", junk.h1 === plain.h1 && junk.button === plain.button && junk.need === plain.need);
+  await c.close();
+
+  // No button anywhere opens a blank email in place of the request form.
+  const { readdir } = await import("node:fs/promises");
+  const walk = async (dir) => (await Promise.all((await readdir(dir, { withFileTypes: true })).map((e) => e.isDirectory() ? walk(path.join(dir, e.name)) : e.name === "index.html" ? [path.join(dir, e.name)] : []))).flat();
+  const offenders = [];
+  let consultButtons = 0;
+  for (const file of await walk(DIST)) {
+    const html = await readFile(file, "utf8");
+    for (const m of html.matchAll(/<a class="btn[^"]*" href="([^"]*)"[^>]*>([^<]*)<\/a>/g)) {
+      if (/consultation/i.test(m[2])) { consultButtons++; if (m[1] !== "/contact/?intent=consultation") offenders.push(`${path.relative(DIST, file)} -> ${m[1]}`); }
+      else if (/^mailto:/.test(m[1]) && !/agent/.test(m[0])) offenders.push(`${path.relative(DIST, file)} -> ${m[1]} (${m[2]})`);
+    }
+  }
+  ok("every consultation button opens the request form", consultButtons >= 8 && offenders.length === 0, offenders.join(" ") || `${consultButtons} buttons`);
+}
+
 // ----------------------------------------------------------- contact form --
 // The form must never swallow an enquiry: it either reaches the endpoint or
 // hands the visitor a prefilled email. These checks never touch a real

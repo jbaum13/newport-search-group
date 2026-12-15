@@ -95,21 +95,43 @@
     }
   });
 
-  // Prefill contact form based on ?intent=
+  // Fit the contact page to why the visitor came. /contact?intent=<key> picks a
+  // row of contactIntents (src/content.js), which build.js ships as JSON next to
+  // the form: the page headline, the preselected need, the labels and the button.
+  // An unknown intent, or no intent, leaves the general form as built.
   var params = new URLSearchParams(window.location.search);
   var intent = params.get("intent");
-  var map = {
-    talent: "Request Talent",
-    candidate: "Submit Resume / Candidate",
-    subscribe: "Newsletter Subscription",
-    recruiter: "Staffing Firm — Hire Recruiters",
-  };
-  var sel = document.querySelector("#hiringNeed");
-  if (sel && intent && map[intent]) {
-    for (var i = 0; i < sel.options.length; i++) {
-      if (sel.options[i].value === map[intent]) { sel.selectedIndex = i; break; }
+  (function () {
+    var contactForm = document.querySelector("form[data-contact]");
+    var data = document.getElementById("contact-intents");
+    if (!contactForm || !data || !intent) return;
+    var intents = {};
+    try { intents = JSON.parse(data.textContent) || {}; } catch (e) { return; }
+    var cfg = Object.prototype.hasOwnProperty.call(intents, intent) ? intents[intent] : null;
+    if (!cfg) return;
+    var sel = contactForm.querySelector("#hiringNeed");
+    if (sel && cfg.need) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === cfg.need) { sel.selectedIndex = i; break; }
+      }
     }
-  }
+    var setText = function (el, text) { if (el && text) el.textContent = text; };
+    setText(document.querySelector(".breadcrumb-hero h1"), cfg.headline);
+    setText(document.querySelector(".breadcrumb-hero .lead"), cfg.sub);
+    setText(contactForm.querySelector('label[for="company"]'), cfg.companyLabel);
+    setText(contactForm.querySelector('label[for="message"]'), cfg.messageLabel);
+    setText(contactForm.querySelector('button[type="submit"]'), cfg.button);
+    var message = contactForm.querySelector("#message");
+    if (message && cfg.messagePlaceholder) message.setAttribute("placeholder", cfg.messagePlaceholder);
+    (cfg.hide || []).forEach(function (name) {
+      var field = contactForm.elements[name];
+      var wrap = field && field.closest ? field.closest(".field") : null;
+      if (wrap) wrap.hidden = true;
+    });
+    var note = contactForm.querySelector(".form-intent-note");
+    if (note && cfg.note) { note.textContent = cfg.note; note.hidden = false; }
+    contactForm.setAttribute("data-intent", intent);
+  })();
 
   // Contact form. With a build-time endpoint (data-endpoint) the enquiry is
   // POSTed as JSON to a service we run or rent; without one, or if that call

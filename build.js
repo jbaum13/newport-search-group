@@ -16,7 +16,7 @@ const AGENT_JS = { core: "agent-core.js", finn: "finn.js", beacon: "beacon.js" }
 const AGENT_VER = Object.fromEntries(
   Object.entries(AGENT_JS).map(([k, f]) => [k, fileVer(path.join(__dirname, "src", f))])
 );
-const { site, nav, footer, pages, ctaBlocks, seoKeywords } = require("./src/content");
+const { site, nav, footer, pages, ctaBlocks, seoKeywords, contactIntents } = require("./src/content");
 const { articles } = require("./src/articles");
 const { fetchJobs, boardUrl } = require("./src/jobs-feed");
 const { shareItems, fileFor: shareFileFor } = require("./src/share-images");
@@ -606,7 +606,13 @@ const renderers = {
     </div></section>`;
   },
   form() {
+    // The intents travel as data, not markup: main.js reads them and fits the page to ?intent=.
+    const needs = ["Request Talent", "Schedule a Consultation", "Submit Resume / Candidate", "Staffing Firm — Hire Recruiters", "RPO / Embedded Recruiting", "Executive Search", "Newsletter Subscription", "Other"];
+    for (const [key, cfg] of Object.entries(contactIntents)) {
+      if (!needs.includes(cfg.need)) throw new Error(`contactIntents.${key}.need "${cfg.need}" is not an option in the contact form.`);
+    }
     return `<section class="section"><div class="container"><div class="form-wrap">
+      <script type="application/json" id="contact-intents">${JSON.stringify(contactIntents).replace(/</g, "\\u003c")}</script>
       <form class="form" data-contact data-mailto="${esc(site.emailTo || site.email)}"${CONTACT_ENDPOINT ? ` data-endpoint="${esc(CONTACT_ENDPOINT)}"` : ""}>
         <div class="grid2">
           <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required /></div>
@@ -618,19 +624,13 @@ const renderers = {
         </div>
         <div class="field"><label for="hiringNeed">Hiring Need</label>
           <select id="hiringNeed" name="hiringNeed">
-            <option>Request Talent</option>
-            <option>Schedule a Consultation</option>
-            <option>Submit Resume / Candidate</option>
-            <option>Staffing Firm — Hire Recruiters</option>
-            <option>RPO / Embedded Recruiting</option>
-            <option>Executive Search</option>
-            <option>Newsletter Subscription</option>
-            <option>Other</option>
+            ${needs.map((n) => `<option>${esc(n)}</option>`).join("\n            ")}
           </select>
         </div>
         <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5"></textarea></div>
+        <p class="form-note form-intent-note" hidden></p>
         <div class="field field--trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
-        <div><button class="btn btn--primary" type="submit">Send</button></div>
+        <div><button class="btn btn--primary" type="submit">Send message</button></div>
         <p class="form-status form-note" role="status" aria-live="polite"></p>
         <p class="form-note">We use these details only to reply to your enquiry. See our <a href="${hrefFor("/privacy-policy")}">Privacy Policy</a>.</p>
       </form>

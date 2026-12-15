@@ -26,7 +26,10 @@ const site = {
   ndaFile: "docs/newport-buyer-nda.pdf",
   ndaUpdated: "Last updated: December 4, 2026", // shown above the steps; change it when the PDF is replaced
   emailTo: "jason@newportsg.com", // where the "Email" link actually routes
-  schedulingUrl: "mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation",
+  // Where every "Schedule a Consultation" button goes. Today that is the request form, opened on the
+  // consultation intent, so the request is captured and tracked. When a real booking page exists
+  // (Calendly, Google Calendar, the Harbor), put its https:// URL here and every button follows.
+  schedulingUrl: "/contact?intent=consultation",
   phone: "1-415-539-8167",
   positioning:
     "Newport Search Group is an AI-native recruiting platform. A coordinated system of specialized AI agents runs every search end to end — sourcing, market mapping, engagement, and intelligence — around the clock, while experienced recruiters own the judgment, the relationships, and the close. Not a staffing agency with AI bolted on: recruiting built AI-native, so you get the speed and coverage of automation with the trust of a human team.",
@@ -1204,6 +1207,47 @@ const pages = [
 ];
 
 // Reusable CTA blocks referenced by `ctaRef`
+// ---------------------------------------------------------------------------
+// Contact intents
+// ---------------------------------------------------------------------------
+// /contact?intent=<key> opens the form already fitted to why the visitor came:
+// the page headline, the preselected need, the labels and the button. `need`
+// must match an <option> in the form (build.js form()). Without an intent, or
+// without JavaScript, the page shows the general form. Keep promises out of the
+// copy that the form cannot keep: it sends a message, it does not book a time
+// or take a file.
+const contactIntents = {
+  consultation: {
+    need: "Schedule a Consultation",
+    headline: "Book a consultation.",
+    sub: "Tell us what you are hiring for and when you are free. A recruiter replies by email to set a time.",
+    messageLabel: "What you are hiring for, and when you are free",
+    button: "Request a consultation",
+  },
+  talent: {
+    need: "Request Talent",
+    headline: "Request talent.",
+    sub: "Tell us the role, the location and when you need someone. A recruiter replies by email.",
+    messageLabel: "The role, the location and the timing",
+    button: "Request talent",
+  },
+  recruiter: {
+    need: "Staffing Firm — Hire Recruiters",
+    headline: "Build your firm's team.",
+    sub: "Tell us which seats you need to fill: recruiting, sales or leadership. A recruiter who knows the staffing industry replies by email.",
+    messageLabel: "The seats you need to fill",
+    button: "Request recruiters",
+  },
+  candidate: { need: "Submit Resume / Candidate" },
+  subscribe: {
+    need: "Newsletter Subscription",
+    headline: "Get the briefing.",
+    sub: "A periodic, no-fluff briefing on hiring trends and the AI-native recruiting shift.",
+    hide: ["phone", "message"],
+    button: "Subscribe",
+  },
+};
+
 const ctaBlocks = {
   buildYourTeam: {
     type: "cta",
@@ -1220,4 +1264,4 @@ const seoKeywords = [
   "cybersecurity recruiting", "manufacturing staffing", "aerospace recruiting", "energy recruiting",
 ];
 
-module.exports = { site, nav, footer, pages, ctaBlocks, seoKeywords };
+module.exports = { site, nav, footer, pages, ctaBlocks, seoKeywords, contactIntents };
