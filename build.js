@@ -19,6 +19,7 @@ const AGENT_VER = Object.fromEntries(
 const { site, nav, footer, pages, ctaBlocks, seoKeywords } = require("./src/content");
 const { articles } = require("./src/articles");
 const { fetchJobs, boardUrl } = require("./src/jobs-feed");
+const { shareItems, fileFor: shareFileFor } = require("./src/share-images");
 // Filled by the job feed before the site renders (see main at the bottom).
 let JOBS = { ok: false, jobs: [] };
 
@@ -246,12 +247,22 @@ function articleLd(a) {
     datePublished: a.date, dateModified: a.updated || a.date,
     author: org,
     publisher: { ...org, logo: { "@type": "ImageObject", url: `https://${site.domain}/assets/logo.png` } },
-    image: `https://${site.domain}/assets/og-image.png`,
+    image: shareImageUrl({ route: articleRoute(a) }),
     mainEntityOfPage: { "@type": "WebPage", "@id": url }, url,
   }).replace(/</g, "\\u003c");
 }
 
 // ---- search and AI visibility ---------------------------------------------
+// The picture a shared link to this page carries: the page's own share image
+// (drawn by scripts/share-images.mjs), a job page borrows /jobs', and anything
+// without one falls back to the home image.
+const SHARE_ITEMS = shareItems(pages, articles);
+function shareImageUrl(page) {
+  const item = SHARE_ITEMS.find((x) => x.route === page.route) || (page.job && SHARE_ITEMS.find((x) => x.route === "/jobs"));
+  const file = item && hasAsset(shareFileFor(item)) ? shareFileFor(item) : "og-image.png";
+  return `https://${site.domain}/assets/${file}`;
+}
+
 // A page's plain name: the part of its <title> before the site name.
 const pageName = (p) => (p.route === "/" ? site.name : p.title.split("|")[0].trim());
 const ldJson = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
@@ -715,11 +726,11 @@ ${kw ? `<meta name="keywords" content="${esc(kw)}" />\n` : ""}<link rel="canonic
 <meta property="og:description" content="${esc(page.description)}" />
 <meta property="og:type" content="${page.article ? "article" : "website"}" />
 ${page.article ? `<meta property="article:published_time" content="${esc(page.article.date)}" />\n` : ""}<meta property="og:url" content="${canonical}" />
-<meta property="og:image" content="https://${site.domain}/assets/og-image.png" />
+<meta property="og:image" content="${shareImageUrl(page)}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://${site.domain}/assets/og-image.png" />
+<meta name="twitter:image" content="${shareImageUrl(page)}" />
 <link rel="preload" href="${BASE}/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="icon" type="image/png" href="${BASE}/assets/favicon.png" />
 <link rel="stylesheet" href="${BASE}/styles.css?v=${CSS_VER}" />
@@ -764,6 +775,12 @@ function buildSite() {
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST, "assets", a)); // optional assets skipped until added
   }
   fs.copyFileSync(path.join(ROOT, "src/assets/fonts/inter-var.woff2"), path.join(DIST, "assets/fonts/inter-var.woff2"));
+  // Per-page share images.
+  const shareDir = path.join(ROOT, "src/assets/share");
+  if (fs.existsSync(shareDir)) {
+    fs.mkdirSync(path.join(DIST, "assets/share"), { recursive: true });
+    for (const f of fs.readdirSync(shareDir)) if (f.endsWith(".png")) fs.copyFileSync(path.join(shareDir, f), path.join(DIST, "assets/share", f));
+  }
   // The NDA on /nda. Unlike the optional images above it is required: a missing file would leave the page's
   // Download button dead, so the build stops instead.
   if (site.ndaFile) {

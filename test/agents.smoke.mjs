@@ -419,6 +419,32 @@ console.log("\nshared behaviour");
   ok("an article keeps its Article markup and gains a breadcrumb", articleTypes === "Article,BreadcrumbList,Organization", articleTypes);
   ok("the About page is not called a Service", !typed(await ldOf("about/index.html"), "Service"));
 
+  // Share images: one per page, drawn from the page's own eyebrow and headline.
+  // The manifest records what the committed pictures say; if a headline changes
+  // and the pictures are not redrawn, this fails and names the command.
+  {
+    const { createRequire } = await import("node:module");
+    const req = createRequire(import.meta.url);
+    const ROOT = path.resolve(DIST, "..");
+    const { shareItems, manifestOf, fileFor } = req(path.join(ROOT, "src/share-images.js"));
+    const items = shareItems(req(path.join(ROOT, "src/content.js")).pages, req(path.join(ROOT, "src/articles.js")).articles);
+    const committed = JSON.parse(await readFile(path.join(ROOT, "src/assets/share/manifest.json"), "utf8"));
+    ok("share images match the pages' headlines (else run scripts/share-images.mjs)", JSON.stringify(committed) === JSON.stringify(manifestOf(items)));
+    const bad = [];
+    for (const it of items) {
+      const png = await readFile(path.join(DIST, "assets", fileFor(it))).catch(() => null);
+      // PNG IHDR: width and height are the two big-endian words after the 16-byte preamble.
+      if (!png || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) bad.push(fileFor(it));
+    }
+    ok("every page's share image is published at 1200 x 630", items.length >= 25 && bad.length === 0, bad.join(" ") || `${items.length} images`);
+    const og = async (file) => (await readFile(path.join(DIST, file), "utf8")).match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    ok("home keeps its long-standing share image URL", (await og("index.html")) === "https://newportsg.com/assets/og-image.png");
+    ok("a section page carries its own share image", (await og("staffing-solutions/rpo/index.html")) === "https://newportsg.com/assets/share/staffing-solutions-rpo.png");
+    const art = "resources/what-is-an-ai-native-recruiting-platform/index.html";
+    ok("an article carries its own share image, in its markup too", (await og(art)) === "https://newportsg.com/assets/share/resources-what-is-an-ai-native-recruiting-platform.png" && typed(await ldOf(art), "Article").image === (await og(art)));
+    ok("the 404 page falls back to the home image", (await og("404.html")) === "https://newportsg.com/assets/og-image.png");
+  }
+
   // /llms.txt: the plain-text map for AI assistants. Every link in it is a real page.
   const llms = await readFile(path.join(DIST, "llms.txt"), "utf8");
   ok("llms.txt opens with the site name and a summary", /^# Newport Search Group\n\n> Newport Search Group is an AI-native recruiting platform\./.test(llms));
