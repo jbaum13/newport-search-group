@@ -83,6 +83,13 @@ Every page has a 1200 x 630 share image written with its own eyebrow and headlin
 - The smoke test fails while the manifest and the content disagree, so a stale picture cannot ship.
 - `src/share-images.js` decides which picture each page carries. Never edit a picture by hand.
 
+## Portrait copies
+
+The pages never load the full Brand Book portraits (about 150 KB each). `src/assets/portraits/` holds 360 and 720 px wide WebP copies; `build.js` lists them in each card image's `srcset` and the browser takes the smallest that is sharp. The originals stay as the fallback `src`. Each copy is the whole picture, resized and nothing else.
+
+- After replacing a portrait from the Brand Book, re-cut the copies: `SHARP=/path/to/sharp node scripts/agent-portraits.mjs`, and commit them with `src/assets/portraits/manifest.json`.
+- The smoke test fails if a card loads an original, if a copy is missing or not the original's shape, or if the home page's four copies pass 80 KB.
+
 ## Accessibility
 
 The smoke test checks two things on every built page, job pages included, because both were live defects in December 2026:

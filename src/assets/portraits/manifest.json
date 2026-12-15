@@ -1,0 +1,62 @@
+{
+  "duke.jpg": {
+    "width": 799,
+    "height": 982,
+    "bytes": 162223,
+    "copies": {
+      "360": {
+        "height": 442,
+        "bytes": 13350
+      },
+      "720": {
+        "height": 885,
+        "bytes": 38312
+      }
+    }
+  },
+  "scout.jpg": {
+    "width": 740,
+    "height": 1064,
+    "bytes": 137364,
+    "copies": {
+      "360": {
+        "height": 518,
+        "bytes": 12600
+      },
+      "720": {
+        "height": 1035,
+        "bytes": 34374
+      }
+    }
+  },
+  "finn.webp": {
+    "width": 1320,
+    "height": 1923,
+    "bytes": 149496,
+    "copies": {
+      "360": {
+        "height": 524,
+        "bytes": 15868
+      },
+      "720": {
+        "height": 1049,
+        "bytes": 39662
+      }
+    }
+  },
+  "beacon.jpg": {
+    "width": 728,
+    "height": 1080,
+    "bytes": 142178,
+    "copies": {
+      "360": {
+        "height": 534,
+        "bytes": 16090
+      },
+      "720": {
+        "height": 1068,
+        "bytes": 39198
+      }
+    }
+  }
+}

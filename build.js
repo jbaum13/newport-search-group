@@ -20,6 +20,7 @@ const { site, nav, footer, pages, ctaBlocks, seoKeywords, contactIntents } = req
 const { articles } = require("./src/articles");
 const { fetchJobs, boardUrl } = require("./src/jobs-feed");
 const { shareItems, fileFor: shareFileFor } = require("./src/share-images");
+const { PORTRAIT_WIDTHS, portraitVariant } = require("./src/portraits");
 // Filled by the job feed before the site renders (see main at the bottom).
 let JOBS = { ok: false, jobs: [] };
 
@@ -360,6 +361,16 @@ const gradLast = (text) => {
   return i === -1 ? `<span class="grad">${t}</span>` : `${t.slice(0, i + 1)}<span class="grad">${t.slice(i + 1)}</span>`;
 };
 
+// The smaller copies of a portrait (scripts/agent-portraits.mjs), for the browser
+// to choose from. A card's height is fixed, so the picture's drawn width is too:
+// about 115 to 180 px in the compact roster and 245 to 330 px on the full cards.
+// The original stays in `src` as the fallback.
+function portraitSrcset(file, compact) {
+  const set = PORTRAIT_WIDTHS.filter((w) => hasAsset(portraitVariant(file, w))).map((w) => `${BASE}/assets/${portraitVariant(file, w)} ${w}w`);
+  if (!set.length) return "";
+  return ` srcset="${set.join(", ")}" sizes="${compact ? "(max-width: 600px) 115px, 180px" : "(max-width: 900px) 250px, 330px"}"`;
+}
+
 // ---- section renderers -----------------------------------------------------
 function head(s, darkLead) {
   const eb = s.eyebrow ? `<span class="eyebrow">${esc(s.eyebrow)}</span>` : "";
@@ -448,7 +459,7 @@ const renderers = {
     const cards = s.characters.map((c) => {
       if (s.compact) {
         const media = hasAsset(c.img)
-          ? `<img class="char__img" src="${BASE}/assets/${c.img}" alt="${esc(c.imgAlt || `${c.name}, ${c.role}`)}" loading="lazy" />`
+          ? `<img class="char__img" src="${BASE}/assets/${c.img}" alt="${esc(c.imgAlt || `${c.name}, ${c.role}`)}" loading="lazy" decoding="async"${portraitSrcset(c.img, true)} />`
           : "";
         return `<article class="char" data-accent="${esc(c.accent || "blue")}">
         <div class="char__media"${c.ground ? ` style="--ground:${esc(c.ground)}"` : ""}>${media}</div>
@@ -460,7 +471,7 @@ const renderers = {
       </article>`;
       }
       const media = hasAsset(c.img)
-        ? `<img class="char__img" src="${BASE}/assets/${c.img}" alt="${esc(c.imgAlt || `${c.name}, ${c.role}`)}" loading="lazy" />`
+        ? `<img class="char__img" src="${BASE}/assets/${c.img}" alt="${esc(c.imgAlt || `${c.name}, ${c.role}`)}" loading="lazy" decoding="async"${portraitSrcset(c.img, false)} />`
         : `<div class="char__ph"><span>${esc(c.name)}</span><small>add <code>src/assets/${esc(c.img)}</code></small></div>`;
       const facts = [
         c.mission && ["Mission", c.mission],
@@ -775,6 +786,12 @@ function buildSite() {
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST, "assets", a)); // optional assets skipped until added
   }
   fs.copyFileSync(path.join(ROOT, "src/assets/fonts/inter-var.woff2"), path.join(DIST, "assets/fonts/inter-var.woff2"));
+  // Smaller copies of the agent portraits.
+  const portraitDir = path.join(ROOT, "src/assets/portraits");
+  if (fs.existsSync(portraitDir)) {
+    fs.mkdirSync(path.join(DIST, "assets/portraits"), { recursive: true });
+    for (const f of fs.readdirSync(portraitDir)) if (f.endsWith(".webp")) fs.copyFileSync(path.join(portraitDir, f), path.join(DIST, "assets/portraits", f));
+  }
   // Per-page share images.
   const shareDir = path.join(ROOT, "src/assets/share");
   if (fs.existsSync(shareDir)) {

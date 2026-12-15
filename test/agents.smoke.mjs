@@ -259,6 +259,9 @@ console.log("\nshared behaviour");
       const box = img.getBoundingClientRect(), media = img.parentElement.getBoundingClientRect();
       out.push({
         file: img.getAttribute("src").split("/").pop(),
+        loaded: img.currentSrc.split("/").pop(),
+        loadedWidth: img.naturalWidth,
+        drawnWidth: box.width,
         drawn: img.naturalWidth > 0,
         whole: Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) < 0.01,
         inside: box.left >= media.left - 0.5 && box.right <= media.right + 0.5 && box.top >= media.top - 0.5 && box.bottom <= media.bottom + 0.5,
@@ -269,6 +272,24 @@ console.log("\nshared behaviour");
   });
   ok("portraits are the Brand Book files", portraits.map((p) => p.file).join() === "duke.jpg,scout.jpg,finn.webp,beacon.jpg", JSON.stringify(portraits.map((p) => p.file)));
   ok("every portrait is drawn", portraits.every((p) => p.drawn), JSON.stringify(portraits));
+  // The pages load a right-sized copy, never the full Brand Book file: about ten
+  // times the pixels a card can show. Sharp still means at least 1x the drawn size.
+  ok("each card loads a smaller copy of its portrait, not the original", portraits.every((p) => /-(360|720)\.webp$/.test(p.loaded) && p.loadedWidth >= p.drawnWidth), JSON.stringify(portraits.map((p) => `${p.loaded} for ${Math.round(p.drawnWidth)}px`)));
+  {
+    const { statSync } = await import("node:fs");
+    const m = JSON.parse(await readFile(path.join(DIST, "..", "src/assets/portraits/manifest.json"), "utf8"));
+    const off = [], sizes = [];
+    for (const [file, o] of Object.entries(m)) for (const [w, c] of Object.entries(o.copies)) {
+      const f = path.join(DIST, "assets/portraits", `${file.replace(/\.[a-z]+$/, "")}-${w}.webp`);
+      let bytes = 0; try { bytes = statSync(f).size; } catch {}
+      if (bytes !== c.bytes) off.push(`${path.basename(f)} is missing or changed`);
+      // Whole picture, only resized: the copy keeps the original's proportions to the pixel.
+      if (Math.abs(c.height - Math.round((o.height / o.width) * w)) > 1) off.push(`${path.basename(f)} is not the original's shape`);
+      if (+w === 360) sizes.push(bytes);
+    }
+    const homeKb = Math.round(sizes.reduce((a, b) => a + b, 0) / 1024);
+    ok("portrait copies are published, whole, and light (home's four under 80 KB)", Object.keys(m).join() === "duke.jpg,scout.jpg,finn.webp,beacon.jpg" && off.length === 0 && sizes.length === 4 && homeKb < 80, off.join(" ") || `${homeKb} KB`);
+  }
   ok("every portrait is shown whole, uncropped", portraits.every((p) => p.whole && p.inside), JSON.stringify(portraits));
   ok("every portrait sits on its own light ground", portraits.every((p) => /^rgb\((2[2-5]\d), (2[2-5]\d), (2[2-5]\d)\)$/.test(p.ground)), JSON.stringify(portraits.map((p) => p.ground)));
   const launcherAvatar = await a.evaluate(() => { const i = document.querySelector(".agent-launcher__avatar img"); return i && { src: i.getAttribute("src").split("/").pop(), drawn: i.complete && i.naturalWidth === 128 }; });
