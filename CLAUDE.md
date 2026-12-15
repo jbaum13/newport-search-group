@@ -43,6 +43,8 @@ CONTACT_ENDPOINT=https://… node build.js                             # where t
 - renders `src/articles.js` entries under `/resources/<slug>`, sorted by date;
 - renders the right agent's launcher into every page and injects `window.NEWPORT_AGENT_CONFIG` (see **Agents** below);
 - carries inline SVG line-icons keyed by a card's `icon:` field (unknown keys render nothing), and degrades image sections to placeholders when the asset file is missing from `src/assets/`;
+- writes `/llms.txt`, a plain-text map of the site for AI assistants, from the same page titles, descriptions and article excerpts. It adds no facts of its own; change a page's `description` and it follows;
+- adds structured data per page: `Organization` everywhere, `WebSite` on home, a `BreadcrumbList` built from the route on every other page, `Service` on each hiring-model, industry and staffing-industry page (`isServicePage()`), plus the existing `Article` and `JobPosting`;
 - with `--wix`, additionally writes `WIX-CONTENT.md` (theme, fonts, menu, per-page SEO, and every section's copy for pasting into the Wix Editor).
 
 ## Agents (Finn & Beacon)
