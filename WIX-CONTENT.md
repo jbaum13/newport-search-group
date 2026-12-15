@@ -65,7 +65,7 @@ Newport's AI agents search the whole market around the clock. Experienced recrui
 - **24/7** — Continuous sourcing
 - **4 agents** — Coordinated on every search
 - **100%** — Human-led closing
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 ### Section 2 — Card grid
 *Eyebrow:* Start Here  
@@ -137,7 +137,7 @@ Buttons: [undefined] → `undefined`
 ### Section 11 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -181,7 +181,7 @@ The best candidates are rarely looking, and they don't make career decisions bec
 ### Section 6 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -196,7 +196,7 @@ Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Sched
 *Eyebrow:* The AI-Native Platform  
 **The platform behind every search**  
 Newport is AI-native: a coordinated system of specialized agents executes sourcing, market mapping, engagement, and intelligence continuously — so our recruiters can focus on judgment, relationships, and closing.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation`
 
 ### Section 2 — characters
 *Eyebrow:* Meet the Agents  
@@ -242,7 +242,7 @@ Every Newport search runs on a simple division of labor. The agents work the par
 ### Section 7 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -257,7 +257,7 @@ Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Sched
 *Eyebrow:* Meet the Agents  
 **Duke, Scout, Finn & Beacon**  
 Human Connection. Agentic Execution. Four agents, one mission — to navigate what others miss, deliver the talent that changes companies, treat every candidate like a person, and tell you the truth about your market.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [See the platform] → `/agentic-platform`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [See the platform] → `/agentic-platform`
 
 ### Section 2 — characters
 *Eyebrow:* The Team  
@@ -285,7 +285,7 @@ Scout works the parts of recruiting that reward speed, coverage, and pattern-fin
 ### Section 5 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -316,7 +316,7 @@ Buttons: [undefined] → `undefined`
 ### Section 4 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -352,7 +352,7 @@ Our discovery and mapping agents build a complete picture of the available talen
 ### Section 4 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -386,7 +386,7 @@ When timelines move faster than headcount approvals, contract staffing keeps you
 ### Section 4 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -401,7 +401,7 @@ Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Sched
 *Eyebrow:* Staffing Solutions / RPO  
 **Your recruiting function, embedded and amplified**  
 Embedded recruiting teams powered by an AI-native platform and experienced recruiting leadership.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation`
 
 ### Section 2 — Intro / statement
 *Eyebrow:* How it works  
@@ -421,7 +421,7 @@ Newport RPO drops a complete, agent-powered recruiting function into your organi
 ### Section 4 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -436,7 +436,7 @@ Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Sched
 *Eyebrow:* Staffing Solutions / Executive Search  
 **Find the leaders who define what's next**  
 Retained search for the executives and senior leaders who set strategy, build teams, and shape culture.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation`
 
 ### Section 2 — Intro / statement
 *Eyebrow:* How it works  
@@ -455,7 +455,7 @@ Executive searches are won on coverage and discretion. Our market mapping agents
 ### Section 4 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -545,7 +545,7 @@ Buttons: [Download our buyer NDA] → `/nda`
 ### Section 9 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -578,7 +578,7 @@ Buttons: [undefined] → `undefined`
 ### Section 4 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -609,7 +609,7 @@ Buttons: [Request Talent] → `/contact?intent=talent`
 ### Section 3 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -639,7 +639,7 @@ Buttons: [Request Talent] → `/contact?intent=talent`
 ### Section 3 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -669,7 +669,7 @@ Buttons: [Request Talent] → `/contact?intent=talent`
 ### Section 3 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -699,7 +699,7 @@ Buttons: [Request Talent] → `/contact?intent=talent`
 ### Section 3 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -729,7 +729,7 @@ Buttons: [Request Talent] → `/contact?intent=talent`
 ### Section 3 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 
@@ -759,7 +759,7 @@ Buttons: [Explore Staffing Industry Solutions] → `/staffing-industry`
 ### Section 3 — Call to action
 **Let's build your team.**  
 Whether you need one critical hire, an entire project team, or recruiters for your staffing firm, Newport delivers talent solutions built for the future.
-Buttons: [Schedule a Consultation] → `mailto:jason@newportsg.com?subject=Schedule%20a%20Consultation` · [Request Talent] → `/contact?intent=talent`
+Buttons: [Schedule a Consultation] → `/contact?intent=consultation` · [Request Talent] → `/contact?intent=talent`
 
 
 

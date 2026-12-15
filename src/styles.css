@@ -362,6 +362,7 @@ a.card:hover .card__icon { background: var(--blue-btn); color: #fff; transform: 
 .contact-aside h3 { margin-top: 0; }
 .contact-aside a { color: var(--blue); font-weight: 600; }
 .form-note { font-size: 0.85rem; color: var(--steel-500); }
+.field[hidden], .form-intent-note[hidden] { display: none; }
 .form-status:empty { display: none; }
 .form-status[data-tone="ok"] { color: #0f7a4d; font-weight: 600; }
 .form-status[data-tone="warn"] { color: var(--ink, #0b1220); }
